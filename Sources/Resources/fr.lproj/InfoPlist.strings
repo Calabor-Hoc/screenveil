@@ -1,0 +1,5 @@
+/* Info.plist localized strings */
+
+"NSCameraUsageDescription" = "ScreenVeil utilise la détection faciale locale pour masquer l’écran lorsque vous détournez le regard, partez ou qu’une personne s’approche. Les images ne sont jamais enregistrées ni envoyées.";
+"NSMotionUsageDescription" = "ScreenVeil utilise les mouvements de tête des AirPods pour masquer l’écran lorsque vous levez ou tournez la tête.";
+"NSBluetoothAlwaysUsageDescription" = "ScreenVeil utilise le Bluetooth pour détecter les AirPods jumelés pour le suivi des mouvements de la tête.";

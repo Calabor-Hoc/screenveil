@@ -1,0 +1,5 @@
+/* Info.plist localized strings */
+
+"NSCameraUsageDescription" = "ScreenVeil uses on-device face detection to hide the screen when you look away, leave, or another person approaches. Frames are never stored or uploaded.";
+"NSMotionUsageDescription" = "ScreenVeil uses AirPods head motion to hide the screen when you look up or turn away.";
+"NSBluetoothAlwaysUsageDescription" = "ScreenVeil uses Bluetooth to detect paired AirPods for head motion tracking.";

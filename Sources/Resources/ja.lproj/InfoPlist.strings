@@ -1,0 +1,5 @@
+/* Info.plist localized strings */
+
+"NSCameraUsageDescription" = "ScreenVeil は端末内の顔検出を使用し、顔をそらす、席を離れる、または他の人が近づいたときに画面を隠します。映像は保存も送信もされません。";
+"NSMotionUsageDescription" = "ScreenVeil は AirPods の頭部モーションを使用し、上を向いたり顔をそらしたときに画面を隠します。";
+"NSBluetoothAlwaysUsageDescription" = "ScreenVeil は頭の動きを追跡するためにペアリングされた AirPods を検出するのに Bluetooth を使用します。";

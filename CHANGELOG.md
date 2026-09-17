@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to ScreenVeil will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-09-17
+
+- Added motion-gated AirPods yaw drift correction, stable neutral capture, and pose debounce to prevent false blur during long sessions.
+
+### Added
+- AirPods privacy protection for looking up, turning away, and removing the earbuds
+- Camera privacy protection for absence, movement, head direction, and a nearby second face
+- Presentation mode, manual privacy shortcut, and blur-timeout application switching
+- Four-corner AirPods recalibration with per-session forward-pose recovery
+- Local-only privacy processing with camera shutdown when protection is disabled
+
+### Changed
+- Rebranded the application as ScreenVeil with a new app icon and independent bundle identifier
+- Release packages now target Apple Silicon only
+- Simplified Settings and removed posture analytics and unrelated support UI
+- Default release builds keep automatic updates disabled until a ScreenVeil-specific feed and signing key are configured
+
+### Fixed
+- Returning to a forward-facing pose reliably clears camera and AirPods blur
+- Camera protection can be stopped while the screen is blurred
+- Recalibration remains accessible during AirPods blur or temporary motion-data loss
+- A stopped protection mode stays stopped across duplicate macOS lock, sleep, wake, and unlock events

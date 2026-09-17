@@ -1,0 +1,249 @@
+/* ScreenVeil - English (Base) Localizable Strings */
+
+// MARK: - Menu Bar (MenuBar.swift)
+
+"menu.status.starting" = "Status: Starting...";
+"menu.enable" = "Enable";
+"menu.recalibrate" = "Recalibrate";
+"menu.analytics" = "Analytics";
+"menu.settings" = "Settings";
+"menu.support" = "Support ScreenVeil";
+"menu.quit" = "Quit";
+"menu.checkForUpdates" = "Check for Updates…";
+"menu.privacyLock" = "Hide Screen Now";
+"menu.privacyUnlock" = "Resume Automatic Protection";
+"menu.useAirPodsPrivacy" = "Use AirPods Protection";
+"menu.stopAirPodsPrivacy" = "Stop AirPods Protection";
+"menu.recenterAirPods" = "Recenter AirPods";
+"menu.useCameraPrivacy" = "Use Camera Protection";
+"menu.stopCameraPrivacy" = "Stop Camera Protection";
+"menu.presentation" = "Presentation Mode";
+"menu.presentation5" = "For 5 Minutes";
+"menu.presentation15" = "For 15 Minutes";
+"menu.presentation30" = "For 30 Minutes";
+"menu.endPresentation" = "End Presentation Mode";
+
+// MARK: - App Menu (ScreenVeilMain.swift)
+
+"appmenu.quit" = "Quit ScreenVeil";
+"appmenu.closeWindow" = "Close Window";
+"appmenu.file" = "File";
+"appmenu.edit" = "Edit";
+"appmenu.undo" = "Undo";
+"appmenu.redo" = "Redo";
+"appmenu.cut" = "Cut";
+"appmenu.copy" = "Copy";
+"appmenu.paste" = "Paste";
+"appmenu.selectAll" = "Select All";
+
+// MARK: - Status Text (PostureUIState.swift)
+
+"status.disabled" = "Status: Disabled";
+"status.calibrating" = "Status: Calibrating...";
+"status.starting" = "Status: Starting...";
+"status.away" = "Status: Away";
+"status.slouching" = "Status: Slouching";
+"status.goodPosture" = "Status: Good Posture";
+"status.calibrationNeeded" = "Status: Calibration needed";
+"status.pausedOnTheGo" = "Status: Paused (on the go - recalibrate)";
+"status.cameraDisconnected" = "Status: Camera disconnected";
+"status.airPodsDisconnected" = "Status: AirPods disconnected";
+"status.pausedScreenLocked" = "Status: Paused (screen locked)";
+"status.pausedPutInAirPods" = "Status: Paused (put in AirPods)";
+"status.pausedOnBattery" = "Status: Paused (on battery)";
+"status.privacyLocked" = "Status: Screen hidden";
+"status.airPodsPrivacy" = "Status: AirPods protection active";
+"status.airPodsPrivacyBlurred" = "Status: AirPods protection — screen hidden";
+"status.airPodsRecentering" = "Status: Recentring AirPods — face the screen";
+"status.airPodsRecenterComplete" = "Status: AirPods recentered";
+"status.airPodsRecenterNoMotion" = "Status: No AirPods motion — check fit and retry";
+"status.airPodsNoMotion" = "Status: AirPods connected, but no head-motion data; try reconnecting";
+"status.airPodsWaiting" = "Status: Waiting for AirPods head-motion data";
+"status.cameraPrivacy" = "Status: Camera protection active";
+"status.cameraPrivacyBlurred" = "Status: Camera protection — screen hidden";
+"status.presentation" = "Status: Presentation mode (%d min left)";
+"status.privacyOff" = "Status: Automatic protection off";
+
+// MARK: - Menu Bar Icon Accessibility (Models.swift)
+
+"accessibility.goodPosture" = "Good Posture";
+"accessibility.badPosture" = "Bad Posture";
+"accessibility.away" = "Away";
+"accessibility.paused" = "Paused";
+"accessibility.calibrating" = "Calibrating";
+
+// MARK: - Warning Mode (SettingsWindow.swift)
+
+"warningMode.blur" = "Blur";
+"warningMode.glow" = "Glow";
+"warningMode.border" = "Border";
+"warningMode.solid" = "Solid";
+"warningMode.none" = "None";
+
+// MARK: - Detection Mode (Models.swift)
+
+"detectionMode.responsive" = "Responsive";
+"detectionMode.balanced" = "Balanced";
+"detectionMode.performance" = "Performance";
+
+// MARK: - Tracking Source (PostureDetector.swift)
+
+"trackingSource.camera" = "Camera";
+"trackingSource.airpods" = "AirPods";
+"trackingSource.camera.description" = "Uses your camera to track head position. Works with any Mac camera.";
+"trackingSource.airpods.description" = "Uses motion sensors to detect head tilt. Requires AirPods Pro, Max, 3rd gen, or 4 with ANC.";
+"trackingSource.camera.requirement" = "Requires camera access";
+"trackingSource.airpods.requirement" = "Requires macOS 14+ and compatible AirPods";
+
+// MARK: - AirPods Detector (AirPodsPostureDetector.swift)
+
+"airpods.compatible" = "Compatible";
+"airpods.noMotionSensors" = "No motion sensors";
+"airpods.requiresMacOS14" = "Requires macOS 14.0 or later";
+"airpods.noCompatibleConnected" = "No compatible AirPods connected";
+"airpods.failedCreateManager" = "Failed to create motion manager";
+"airpods.noCompatiblePaired" = "No compatible AirPods paired. Please pair AirPods Pro, Max, 3rd gen, or 4 with ANC.";
+
+// MARK: - Alerts (AppDelegate.swift)
+
+"alert.permissionRequired" = "Permission Required";
+"alert.permissionRequired.airpods" = "Motion & Fitness Activity permission is required for AirPods tracking. Please enable it in System Settings > Privacy & Security > Motion & Fitness Activity.";
+"alert.permissionRequired.camera" = "Camera permission is required. Please enable it in System Settings > Privacy & Security > Camera.";
+"alert.openSettings" = "Open Settings";
+"alert.cameraNotAvailable" = "Camera Not Available";
+"alert.cameraNotAvailable.message" = "Please make sure your camera is connected and camera access is granted.";
+"alert.tryAgain" = "Try Again";
+
+// MARK: - Calibration (CalibrationWindow.swift)
+
+"calibration.lookAtRing" = "Look at the ring and tap Space";
+"calibration.stepOf" = "Step %d of %d";
+"calibration.lookAtCorner" = "Look at the %@ corner";
+"calibration.lookOtherScreen" = "Look at the other screen";
+"calibration.corner.topLeft" = "top-left";
+"calibration.corner.topRight" = "top-right";
+"calibration.corner.bottomLeft" = "bottom-left";
+"calibration.corner.bottomRight" = "bottom-right";
+/* {BracedText} is rendered as a keyboard keycap — keep the braces and English key name intact */
+"calibration.hint.tapSpace" = "Tap {Space} while looking at the ring";
+"calibration.hint.escToSkip" = "{Esc} to skip calibration";
+"calibration.airpods.putIn" = "Put in your AirPods";
+"calibration.airpods.autoBegin" = "Calibration will begin automatically";
+"calibration.airpods.escToCancel" = "Press {Esc} to cancel";
+
+// MARK: - Settings Window (SettingsWindow.swift)
+
+"settings.title" = "Settings";
+"settings.privacyProtection" = "Privacy protection";
+"settings.privacyProtection.help" = "Choose the camera used when camera protection is active.";
+"settings.privacyProtection.detail" = "AirPods are used automatically when available. Stopping camera protection fully stops camera capture.";
+"settings.tracking" = "Tracking";
+"settings.tracking.help" = "Manual uses one source. Automatic switches between Camera and AirPods based on availability, using your preferred source when possible.";
+"settings.noCameras" = "No cameras";
+"settings.connected" = "Connected";
+"settings.notConnected" = "Not connected";
+"settings.recalibrate" = "Recalibrate";
+"settings.mode.manual" = "Manual";
+"settings.mode.automatic" = "Automatic";
+"settings.preferred" = "Preferred";
+"settings.source" = "Source";
+"settings.section.response" = "Posture response";
+"settings.section.behavior" = "Behavior";
+"settings.appearance" = "Appearance";
+"settings.appearance.auto" = "Auto";
+"settings.appearance.light" = "Light";
+"settings.appearance.dark" = "Dark";
+"settings.active" = "Active";
+"settings.calibrated" = "Calibrated";
+"settings.notCalibrated" = "Not calibrated";
+"settings.preferredNeedsCalibration" = "Preferred device needs calibration";
+"settings.calibratePreferred" = "Calibrate";
+"settings.profile" = "Profile";
+"settings.profile.help" = "Save different configurations for different situations. Switch profiles to instantly apply all settings below.";
+"settings.profile.new" = "New";
+"settings.profile.newTitle" = "New Profile";
+"settings.profile.namePrompt" = "Name your settings profile.";
+"settings.profile.namePlaceholder" = "Profile name";
+"settings.profile.create" = "Create";
+"settings.profile.deleteTitle" = "Delete Profile";
+"settings.profile.deleteMessage" = "Are you sure you want to delete this profile? This cannot be undone.";
+"settings.profile.delete" = "Delete";
+"settings.warning" = "Warning";
+"settings.warning.help" = "Blur obscures the screen, Glow shows edge glow, Border shows colored borders, Solid fills screen. None disables visual warnings.";
+"settings.deadZone" = "Dead Zone";
+"settings.deadZone.help" = "How much you can move before warning starts. A relaxed dead zone allows more natural movement.";
+"settings.intensity" = "Intensity";
+"settings.intensity.help" = "How quickly the warning increases as you slouch past the dead zone.";
+"settings.delay" = "Delay";
+"settings.delay.help" = "Grace period before warning activates. Allows brief glances at keyboard without triggering.";
+"settings.detection" = "Detection";
+"settings.detection.help" = "Balance responsiveness vs battery. Responsive detects quickly, Performance saves battery.";
+"settings.launchAtLogin" = "Launch at login";
+"settings.launchAtLogin.help" = "Automatically start ScreenVeil when you log in";
+"settings.autoUpdates" = "Automatic updates";
+"settings.autoUpdates.help" = "Check for new versions in the background and offer to install them";
+"settings.showInDock" = "Show in dock";
+"settings.showInDock.help" = "Keep ScreenVeil in Dock and Cmd+Tab";
+"settings.blurWhenAway" = "Blur when away";
+"settings.blurWhenAway.help.camera" = "Apply full blur when you step away";
+"settings.blurWhenAway.help.airpods" = "Apply full blur when you step away. Only available when using camera for detection.";
+"settings.pauseOnTheGo" = "Pause on the go";
+"settings.pauseOnTheGo.help" = "Auto-pause on laptop-only display";
+"settings.pauseOnBattery" = "Pause on battery";
+"settings.pauseOnBattery.help" = "Auto-pause to save power when on battery";
+"settings.fullScreenOverlay" = "Full screen overlay";
+"settings.fullScreenOverlay.help" = "Extend effects over the dock and menu bar";
+"settings.shortcut" = "Shortcut";
+"settings.shortcut.help" = "Global shortcut to hide the screen. While camera protection is blurred, it turns off the camera and clears the blur. Click the field and press your desired key combination.";
+"settings.shortcut.press" = "Press...";
+"settings.compatibilityMode" = "Compatibility mode";
+"settings.compatibilityMode.help" = "Enable if blur isn't appearing";
+"settings.blurAppSwitch" = "Blur timeout action";
+"settings.blurAppSwitch.help" = "Switch to a chosen app after the screen has remained blurred for the selected time. Runs once per blur episode.";
+"settings.blurAppSwitch.enabled" = "Switch app after blur";
+"settings.blurAppSwitch.enabledHelp" = "Automatically activate the target app after continuous blur.";
+"settings.blurAppSwitch.delay" = "Delay";
+"settings.blurAppSwitch.seconds" = "%d seconds";
+"settings.blurAppSwitch.target" = "Target application";
+"settings.blurAppSwitch.noApp" = "Choose an app";
+"settings.blurAppSwitch.choose" = "Choose";
+"settings.blurAppSwitch.chooseTitle" = "Choose Target Application";
+"settings.blurAppSwitch.chooseMessage" = "ScreenVeil will switch to this application after the screen stays blurred for the selected time.";
+"settings.viewOnGitHub" = "View on GitHub";
+"settings.joinDiscord" = "Join Discord";
+
+// Settings slider labels
+"settings.deadZone.strict" = "Strict";
+"settings.deadZone.tight" = "Tight";
+"settings.deadZone.medium" = "Medium";
+"settings.deadZone.relaxed" = "Relaxed";
+"settings.deadZone.loose" = "Loose";
+"settings.intensity.gentle" = "Gentle";
+"settings.intensity.easy" = "Easy";
+"settings.intensity.medium" = "Medium";
+"settings.intensity.firm" = "Firm";
+"settings.intensity.aggressive" = "Aggressive";
+
+// MARK: - Analytics (AnalyticsWindow.swift)
+
+"analytics.title" = "Analytics";
+"analytics.header" = "Posture Analytics";
+"analytics.tagline" = "Track your habits and improvement over time";
+"analytics.todayScore" = "Today's Score";
+"analytics.monitoringTime" = "Monitoring Time";
+"analytics.slouchDuration" = "Slouch Duration";
+"analytics.slouchEvents" = "Slouch Events";
+"analytics.last7Days" = "Last 7 Days";
+
+// MARK: - Onboarding (OnboardingWindow.swift)
+
+"onboarding.title" = "Welcome to ScreenVeil";
+"onboarding.subtitle" = "Choose how you want to track your posture";
+"onboarding.selectCamera" = "Select Camera";
+"onboarding.pairedAirPods" = "Paired AirPods";
+"onboarding.unavailable" = "Unavailable";
+"onboarding.continue" = "Continue";
+
+// MARK: - Common
+
+"common.cancel" = "Cancel";

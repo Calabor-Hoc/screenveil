@@ -1,0 +1,5 @@
+/* Info.plist localized strings */
+
+"NSCameraUsageDescription" = "ScreenVeil 使用本机人脸检测，在您转头、离开或有人靠近时隐藏屏幕；画面不会被保存或上传。";
+"NSMotionUsageDescription" = "ScreenVeil 使用 AirPods 头部运动数据，在您抬头或转头时隐藏屏幕。";
+"NSBluetoothAlwaysUsageDescription" = "ScreenVeil 使用蓝牙检测已配对的 AirPods 以追踪头部运动。";

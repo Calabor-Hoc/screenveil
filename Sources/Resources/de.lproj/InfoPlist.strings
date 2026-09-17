@@ -1,0 +1,5 @@
+/* Info.plist localized strings */
+
+"NSCameraUsageDescription" = "ScreenVeil verwendet lokale Gesichtserkennung, um den Bildschirm auszublenden, wenn Sie wegschauen, gehen oder sich jemand nähert. Bilder werden nie gespeichert oder hochgeladen.";
+"NSMotionUsageDescription" = "ScreenVeil verwendet AirPods-Kopfbewegungen, um den Bildschirm beim Auf- oder Wegschauen auszublenden.";
+"NSBluetoothAlwaysUsageDescription" = "ScreenVeil verwendet Bluetooth, um gekoppelte AirPods für die Kopfbewegungserkennung zu erkennen.";
