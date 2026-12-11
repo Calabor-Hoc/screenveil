@@ -29,6 +29,19 @@ extension AppDelegate {
         defaults.set(blurAppBundleIdentifier, forKey: SettingsKeys.blurAppBundleIdentifier)
         defaults.set(blurAppPath, forKey: SettingsKeys.blurAppPath)
         defaults.set(blurAppDisplayName, forKey: SettingsKeys.blurAppDisplayName)
+        if let mouthCalibration, let data = try? JSONEncoder().encode(mouthCalibration) {
+            defaults.set(data, forKey: SettingsKeys.mouthCalibration)
+        } else {
+            defaults.removeObject(forKey: SettingsKeys.mouthCalibration)
+        }
+        defaults.set(mouthAction.rawValue, forKey: SettingsKeys.mouthAction)
+        defaults.set(mouthAppBundleIdentifier, forKey: SettingsKeys.mouthAppBundleIdentifier)
+        defaults.set(mouthAppPath, forKey: SettingsKeys.mouthAppPath)
+        defaults.set(mouthAppDisplayName, forKey: SettingsKeys.mouthAppDisplayName)
+        defaults.set(decoyImagePath, forKey: SettingsKeys.decoyImagePath)
+        defaults.set(decoyImageBookmark, forKey: SettingsKeys.decoyImageBookmark)
+        defaults.set(decoyImageDisplayName, forKey: SettingsKeys.decoyImageDisplayName)
+        defaults.set(decoyDismissMethod.rawValue, forKey: SettingsKeys.decoyDismissMethod)
         if let cameraID = selectedCameraID {
             defaults.set(cameraID, forKey: SettingsKeys.lastCameraID)
         }
@@ -95,6 +108,22 @@ extension AppDelegate {
         blurAppBundleIdentifier = defaults.string(forKey: SettingsKeys.blurAppBundleIdentifier)
         blurAppPath = defaults.string(forKey: SettingsKeys.blurAppPath)
         blurAppDisplayName = defaults.string(forKey: SettingsKeys.blurAppDisplayName)
+        if let data = defaults.data(forKey: SettingsKeys.mouthCalibration),
+           let calibration = try? JSONDecoder().decode(MouthCalibrationResult.self, from: data) {
+            mouthCalibration = calibration
+        }
+        if let action = defaults.string(forKey: SettingsKeys.mouthAction).flatMap(MouthAction.init(rawValue:)) {
+            mouthAction = action
+        }
+        mouthAppBundleIdentifier = defaults.string(forKey: SettingsKeys.mouthAppBundleIdentifier)
+        mouthAppPath = defaults.string(forKey: SettingsKeys.mouthAppPath)
+        mouthAppDisplayName = defaults.string(forKey: SettingsKeys.mouthAppDisplayName)
+        decoyImagePath = defaults.string(forKey: SettingsKeys.decoyImagePath)
+        decoyImageBookmark = defaults.data(forKey: SettingsKeys.decoyImageBookmark)
+        decoyImageDisplayName = defaults.string(forKey: SettingsKeys.decoyImageDisplayName)
+        if let method = defaults.string(forKey: SettingsKeys.decoyDismissMethod).flatMap(DecoyDismissMethod.init(rawValue:)) {
+            decoyDismissMethod = method
+        }
     }
 
     func saveProfile(forKey key: String, data: ProfileData) {

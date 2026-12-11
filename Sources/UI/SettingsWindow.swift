@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import ServiceManagement
 import SwiftUI
 
@@ -21,6 +22,11 @@ struct SettingsView: View {
     @State private var blurAppSwitchEnabled: Bool
     @State private var blurAppSwitchDelay: Double
     @State private var blurAppDisplayName: String
+    @State private var mouthAction: MouthAction
+    @State private var mouthAppDisplayName: String
+    @State private var decoyImageDisplayName: String
+    @State private var decoyDismissMethod: DecoyDismissMethod
+    @State private var mouthCalibrationSummary: String
 
     init(appDelegate: AppDelegate) {
         self.appDelegate = appDelegate
@@ -41,20 +47,31 @@ struct SettingsView: View {
         _blurAppSwitchEnabled = State(initialValue: appDelegate.blurAppSwitchEnabled)
         _blurAppSwitchDelay = State(initialValue: appDelegate.blurAppSwitchDelay)
         _blurAppDisplayName = State(initialValue: appDelegate.blurAppDisplayName ?? L("settings.blurAppSwitch.noApp"))
+        _mouthAction = State(initialValue: appDelegate.mouthAction)
+        _mouthAppDisplayName = State(initialValue: appDelegate.mouthAppDisplayName ?? L("settings.mouthGesture.noApp"))
+        _decoyImageDisplayName = State(initialValue: appDelegate.decoyImageDisplayName ?? L("settings.mouthGesture.noImage"))
+        _decoyDismissMethod = State(initialValue: appDelegate.decoyDismissMethod)
+        _mouthCalibrationSummary = State(initialValue: appDelegate.mouthCalibrationStatusText)
     }
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            VStack(spacing: 10) {
-                privacyProtectionCard
-                blurAppSwitchCard
-                behaviorCard
+            ScrollView {
+                VStack(spacing: 10) {
+                    privacyProtectionCard
+                    mouthGestureCard
+                    blurAppSwitchCard
+                    behaviorCard
+                }
             }
+            .frame(width: 448, height: 640)
         }
         .padding(16)
         .frame(width: 480)
-        .fixedSize(horizontal: false, vertical: true)
+        .onReceive(NotificationCenter.default.publisher(for: .mouthCalibrationDidSave)) { _ in
+            mouthCalibrationSummary = appDelegate.mouthCalibrationStatusText
+        }
     }
 
     private var header: some View {
@@ -115,6 +132,92 @@ struct SettingsView: View {
                 .font(.system(size: 10))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var mouthGestureCard: some View {
+        SettingsCard(
+            icon: "mouth",
+            title: L("settings.mouthGesture"),
+            helpText: L("settings.mouthGesture.help")
+        ) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(L("settings.mouthGesture.detail"))
+                    .font(.system(size: 10))
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(mouthCalibrationSummary)
+                    .font(.system(size: 11))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button(appDelegate.mouthCalibration == nil
+                    ? L("settings.mouthGesture.calibrate")
+                    : L("settings.mouthGesture.recalibrate")) {
+                    appDelegate.beginMouthCalibrationUI()
+                }
+
+                Picker(L("settings.mouthGesture.action"), selection: $mouthAction) {
+                    ForEach(MouthAction.allCases, id: \.self) { action in
+                        Text(action.displayName).tag(action)
+                    }
+                }
+                .onChange(of: mouthAction) { newValue in
+                    appDelegate.updateMouthGestureSettings(action: newValue, dismissMethod: decoyDismissMethod)
+                }
+
+                if mouthAction == .switchApplication {
+                    HStack(spacing: 8) {
+                        Text(L("settings.mouthGesture.target"))
+                            .font(.system(size: 11))
+                        Spacer()
+                        Button {
+                            if appDelegate.chooseMouthSwitchApplication() {
+                                mouthAppDisplayName = appDelegate.mouthAppDisplayName ?? L("settings.mouthGesture.noApp")
+                                mouthAction = appDelegate.mouthAction
+                            }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "app.dashed")
+                                Text(mouthAppDisplayName).lineLimit(1)
+                            }
+                        }
+                        .frame(maxWidth: 220)
+                    }
+                } else {
+                    HStack(spacing: 8) {
+                        Text(L("settings.mouthGesture.image"))
+                            .font(.system(size: 11))
+                        Spacer()
+                        Button {
+                            if appDelegate.chooseDecoyImageFile() {
+                                decoyImageDisplayName = appDelegate.decoyImageDisplayName ?? L("settings.mouthGesture.noImage")
+                                mouthAction = appDelegate.mouthAction
+                            }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "photo")
+                                Text(decoyImageDisplayName).lineLimit(1)
+                            }
+                        }
+                        .frame(maxWidth: 220)
+                    }
+
+                    Picker(L("settings.mouthGesture.dismiss"), selection: $decoyDismissMethod) {
+                        ForEach(DecoyDismissMethod.allCases, id: \.self) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
+                    .onChange(of: decoyDismissMethod) { newValue in
+                        appDelegate.updateMouthGestureSettings(action: mouthAction, dismissMethod: newValue)
+                    }
+
+                    Text(L("settings.mouthGesture.dismissHelp"))
+                        .font(.system(size: 10))
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
         }
     }
 

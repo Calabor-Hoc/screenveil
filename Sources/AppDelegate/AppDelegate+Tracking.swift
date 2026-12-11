@@ -174,6 +174,12 @@ extension AppDelegate {
                 self?.handleCameraPrivacyStateChange(shouldBlur)
             }
         }
+        cameraDetector.onMouthGesture = { [weak self] in
+            Task { @MainActor in
+                self?.performMouthGesture()
+            }
+        }
+        cameraDetector.applyMouthCalibration(mouthCalibration)
 
         // Configure AirPods detector
         airPodsDetector.onPostureReading = { [weak self] reading in

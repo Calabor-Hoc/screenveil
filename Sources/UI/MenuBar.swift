@@ -13,6 +13,7 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
     private var airPodsPrivacyMenuItem: NSMenuItem!
     private var recenterAirPodsMenuItem: NSMenuItem!
     private var cameraPrivacyMenuItem: NSMenuItem!
+    private var dismissDecoyMenuItem: NSMenuItem!
     private var presentationMenuItem: NSMenuItem!
     private var endPresentationMenuItem: NSMenuItem!
     private var recalibrateMenuItem: NSMenuItem?
@@ -26,6 +27,7 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
     var onUseAirPodsPrivacy: (() -> Void)?
     var onRecenterAirPods: (() -> Void)?
     var onUseCameraPrivacy: (() -> Void)?
+    var onDismissDecoyImage: (() -> Void)?
     var onStartPresentation: ((TimeInterval) -> Void)?
     var onEndPresentation: (() -> Void)?
     var onMenuVisibilityChanged: ((Bool) -> Void)?
@@ -86,6 +88,12 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
         cameraPrivacyMenuItem.target = self
         cameraPrivacyMenuItem.image = NSImage(systemSymbolName: "video.fill", accessibilityDescription: L("menu.useCameraPrivacy"))
         menu.addItem(cameraPrivacyMenuItem)
+
+        dismissDecoyMenuItem = NSMenuItem(title: L("menu.dismissDecoy"), action: #selector(handleDismissDecoyImage), keyEquivalent: "")
+        dismissDecoyMenuItem.target = self
+        dismissDecoyMenuItem.image = NSImage(systemSymbolName: "photo", accessibilityDescription: L("menu.dismissDecoy"))
+        dismissDecoyMenuItem.isEnabled = false
+        menu.addItem(dismissDecoyMenuItem)
 
         presentationMenuItem = NSMenuItem(title: L("menu.presentation"), action: nil, keyEquivalent: "")
         presentationMenuItem.image = NSImage(systemSymbolName: "rectangle.inset.filled.and.person.filled", accessibilityDescription: L("menu.presentation"))
@@ -179,7 +187,8 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
         isBlurred: Bool,
         presentationEndsAt: Date?,
         airPodsProtectionSelected: Bool = false,
-        canRecenterAirPods: Bool = false
+        canRecenterAirPods: Bool = false,
+        cameraWaitingForDisplay: Bool = false
     ) {
         guard isSetUp else { return }
         cameraIsBlurred = mode == .camera && isBlurred
@@ -217,10 +226,14 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
                 icon: isBlurred ? .away : .good
             )
         case .camera:
-            updateStatus(
-                text: L(isBlurred ? "status.cameraPrivacyBlurred" : "status.cameraPrivacy"),
-                icon: isBlurred ? .away : .good
-            )
+            if cameraWaitingForDisplay {
+                updateStatus(text: L("status.cameraNeedsExternalDisplay"), icon: .paused)
+            } else {
+                updateStatus(
+                    text: L(isBlurred ? "status.cameraPrivacyBlurred" : "status.cameraPrivacy"),
+                    icon: isBlurred ? .away : .good
+                )
+            }
         case .off:
             updateStatus(text: L("status.privacyOff"), icon: .paused)
         case .locked:
@@ -230,6 +243,11 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
             updateStatus(text: String(format: L("status.presentation"), remaining), icon: .paused)
         }
         applyPrivacyShortcut(cameraBlurred: cameraIsBlurred)
+    }
+
+    func setDecoyImageVisible(_ visible: Bool) {
+        guard isSetUp else { return }
+        dismissDecoyMenuItem.isEnabled = visible
     }
 
     func menuWillOpen(_ menu: NSMenu) {
@@ -264,6 +282,10 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
 
     @objc private func handleUseCameraPrivacy() {
         onUseCameraPrivacy?()
+    }
+
+    @objc private func handleDismissDecoyImage() {
+        onDismissDecoyImage?()
     }
 
     @objc private func handlePresentation5() {

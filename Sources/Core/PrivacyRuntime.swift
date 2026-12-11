@@ -50,43 +50,84 @@ struct CameraPrivacyFace: Equatable {
     let yaw: Double
     /// Positive means looking up (Vision's raw pitch has the opposite sign).
     let pitch: Double
+    /// Outer-lip height divided by mouth width. Nil when landmarks are missing.
+    var mouthOpenness: Double? = nil
 }
 
 struct CameraPrivacyEvaluation: Equatable {
     let shouldBlur: Bool
     let baselineReady: Bool
+    /// Openness of the near face only. A distant face never contributes this.
+    let mouthOpenness: Double?
+    /// Width of the near face, as a fraction of the frame. Nil when nobody is close enough.
+    let ownerFaceWidth: CGFloat?
+}
+
+/// Distance and pose gates for the person sitting at an external display.
+///
+/// Vision cannot tell people apart. The person at the keyboard is the large
+/// face. A colleague farther from the camera is smaller in the frame and is
+/// ignored, both as the user and as a reason to blur.
+struct CameraPrivacyConfiguration: Equatable {
+    /// Before calibration, a face narrower than this is too far away to be the user.
+    var minimumOwnerFaceWidth: CGFloat = 0.12
+    /// Even a small calibrated face cannot pull the gate down into the background.
+    var absoluteFaceWidthFloor: CGFloat = 0.09
+    /// After calibration, the user may lean back to this fraction of their at-desk width.
+    var ownerFaceWidthRatio: CGFloat = 0.70
+    /// Median face width recorded while the user calibrated at the display.
+    var calibratedOwnerFaceWidth: CGFloat?
+    var yawEnterThreshold = 0.35       // ~20 degrees
+    var yawExitThreshold = 0.28        // ~16 degrees
+    var pitchUpEnterThreshold = 0.28   // ~16 degrees, looking up only
+    var pitchUpExitThreshold = 0.22    // ~13 degrees
+    /// A turn has to hold briefly so one noisy angle does not hide the screen.
+    var unsafeDelay: TimeInterval = 0.25
+    /// Facing the display again clears the blur quickly.
+    var safeDelay: TimeInterval = 0.20
+    var baselineSampleCount = 3
+    /// A turned-away face must not become the forward reference.
+    var baselineMaxAbsoluteYaw = 0.50
+    /// Looking down is not a forward pose, so it cannot seed the baseline.
+    var baselineMinPitch = -0.25
+    /// An extreme upward pose is not "facing the display" either.
+    var baselineMaxPitch = 0.55
+
+    var ownerFaceWidthThreshold: CGFloat {
+        if let calibrated = calibratedOwnerFaceWidth, calibrated > 0 {
+            return max(absoluteFaceWidthFloor, calibrated * ownerFaceWidthRatio)
+        }
+        return minimumOwnerFaceWidth
+    }
 }
 
 /// Stateful, camera-framework-independent privacy evaluation.
 ///
-/// The camera adapter only supplies normalized face rectangles and pose. This
-/// keeps all timing, filtering, and hysteresis deterministic and testable.
+/// The camera adapter supplies normalized face rectangles, pose, and an
+/// optional mouth-opening ratio. Timing and the near-face gate stay here so
+/// they can be tested without a camera.
 struct CameraPrivacyEvaluator {
-    private static let minimumNearbyFaceWidth: CGFloat = 0.08
-    private static let yawEnterThreshold = 0.35       // ~20 degrees
-    private static let yawExitThreshold = 0.28        // ~16 degrees
-    private static let pitchEnterThreshold = 0.28     // ~16 degrees
-    private static let pitchExitThreshold = 0.22      // ~13 degrees
-    private static let centerShiftThreshold: CGFloat = 0.23
-    private static let horizontalShiftThreshold: CGFloat = 0.18
-    private static let minimumRelativeFaceWidth: CGFloat = 0.65
-    private static let baselineSampleCount = 3
-    private static let unsafeDelay: TimeInterval = 0.5
-    private static let safeDelay: TimeInterval = 0.8
+    var configuration = CameraPrivacyConfiguration()
 
     private var baselineSamples: [CameraPrivacyFace] = []
     private var baseline: CameraPrivacyFace?
     private var unsafeSince: Date?
     private var safeSince: Date?
+    private var trackingOwner = false
     private(set) var shouldBlur = true
 
     var baselineReady: Bool { baseline != nil }
+
+    mutating func setCalibratedOwnerFaceWidth(_ width: CGFloat?) {
+        configuration.calibratedOwnerFaceWidth = width
+    }
 
     mutating func reset() {
         baselineSamples.removeAll()
         baseline = nil
         unsafeSince = nil
         safeSince = nil
+        trackingOwner = false
         shouldBlur = true
     }
 
@@ -94,14 +135,12 @@ struct CameraPrivacyEvaluator {
         faces: [CameraPrivacyFace],
         at timestamp: Date = Date()
     ) -> CameraPrivacyEvaluation {
-        let nearbyFaces = faces.filter {
-            $0.boundingBox.width >= Self.minimumNearbyFaceWidth
-        }
+        let owner = ownerFace(from: faces)
 
         if baseline == nil {
-            if nearbyFaces.count == 1, let face = nearbyFaces.first {
-                baselineSamples.append(face)
-                if baselineSamples.count >= Self.baselineSampleCount {
+            if let owner, isPlausibleForwardPose(owner) {
+                baselineSamples.append(owner)
+                if baselineSamples.count >= configuration.baselineSampleCount {
                     baseline = averagedBaseline(from: baselineSamples)
                     baselineSamples.removeAll()
                     safeSince = timestamp
@@ -110,47 +149,69 @@ struct CameraPrivacyEvaluator {
                 baselineSamples.removeAll()
             }
             shouldBlur = true
-            return CameraPrivacyEvaluation(shouldBlur: true, baselineReady: baselineReady)
+            trackingOwner = owner != nil
+            return evaluation(for: owner)
         }
 
-        let candidateUnsafe = isUnsafe(nearbyFaces)
+        let candidateUnsafe = isUnsafe(owner)
         if candidateUnsafe {
             safeSince = nil
             if unsafeSince == nil { unsafeSince = timestamp }
-            if timestamp.timeIntervalSince(unsafeSince ?? timestamp) >= Self.unsafeDelay {
+            if timestamp.timeIntervalSince(unsafeSince ?? timestamp) >= configuration.unsafeDelay {
                 shouldBlur = true
             }
         } else {
             unsafeSince = nil
             if safeSince == nil { safeSince = timestamp }
-            if timestamp.timeIntervalSince(safeSince ?? timestamp) >= Self.safeDelay {
+            if timestamp.timeIntervalSince(safeSince ?? timestamp) >= configuration.safeDelay {
                 shouldBlur = false
             }
         }
 
-        return CameraPrivacyEvaluation(shouldBlur: shouldBlur, baselineReady: true)
+        trackingOwner = owner != nil
+        return evaluation(for: owner)
     }
 
-    private func isUnsafe(_ faces: [CameraPrivacyFace]) -> Bool {
-        guard faces.count == 1, let face = faces.first, let baseline else {
-            return true
-        }
+    /// The largest face that is close enough. Other faces are ignored, including
+    /// a second near face. Looking-down pitch is not a blur condition.
+    private func ownerFace(from faces: [CameraPrivacyFace]) -> CameraPrivacyFace? {
+        let fullThreshold = configuration.ownerFaceWidthThreshold
+        let threshold = trackingOwner ? fullThreshold * 0.85 : fullThreshold
+        return faces
+            .filter { $0.boundingBox.width >= threshold }
+            .max { $0.boundingBox.width < $1.boundingBox.width }
+    }
+
+    private func isPlausibleForwardPose(_ face: CameraPrivacyFace) -> Bool {
+        let yaw = abs(wrappedAngle(face.yaw))
+        return yaw <= configuration.baselineMaxAbsoluteYaw
+            && face.pitch >= configuration.baselineMinPitch
+            && face.pitch <= configuration.baselineMaxPitch
+    }
+
+    private func isUnsafe(_ face: CameraPrivacyFace?) -> Bool {
+        guard let face, let baseline else { return true }
 
         let yawDelta = abs(wrappedAngle(face.yaw - baseline.yaw))
+        // Positive pitch delta is looking up relative to the at-display pose.
+        // Looking down stays negative and does not hide the screen.
         let pitchDelta = face.pitch - baseline.pitch
-        let yawThreshold = shouldBlur ? Self.yawExitThreshold : Self.yawEnterThreshold
-        let pitchThreshold = shouldBlur ? Self.pitchExitThreshold : Self.pitchEnterThreshold
-        // Vision uses a bottom-left origin: a larger Y is an upward move.
-        // Looking down is deliberately ignored as a privacy gesture.
-        let upwardShift = face.boundingBox.midY - baseline.boundingBox.midY
-        let horizontalShift = abs(face.boundingBox.midX - baseline.boundingBox.midX)
-        let relativeWidth = face.boundingBox.width / max(0.001, baseline.boundingBox.width)
+        let yawThreshold = shouldBlur
+            ? configuration.yawExitThreshold
+            : configuration.yawEnterThreshold
+        let pitchThreshold = shouldBlur
+            ? configuration.pitchUpExitThreshold
+            : configuration.pitchUpEnterThreshold
+        return yawDelta > yawThreshold || pitchDelta > pitchThreshold
+    }
 
-        return yawDelta > yawThreshold
-            || pitchDelta > pitchThreshold
-            || upwardShift > Self.centerShiftThreshold
-            || horizontalShift > Self.horizontalShiftThreshold
-            || relativeWidth < Self.minimumRelativeFaceWidth
+    private func evaluation(for owner: CameraPrivacyFace?) -> CameraPrivacyEvaluation {
+        CameraPrivacyEvaluation(
+            shouldBlur: shouldBlur,
+            baselineReady: baselineReady,
+            mouthOpenness: owner?.mouthOpenness,
+            ownerFaceWidth: owner.map(\.boundingBox.width)
+        )
     }
 
     private func averagedBaseline(from samples: [CameraPrivacyFace]) -> CameraPrivacyFace {

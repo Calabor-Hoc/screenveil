@@ -33,6 +33,15 @@ enum SettingsKeys {
     static let blurAppBundleIdentifier = "blurAppBundleIdentifier"
     static let blurAppPath = "blurAppPath"
     static let blurAppDisplayName = "blurAppDisplayName"
+    static let mouthCalibration = "mouthCalibration"
+    static let mouthAction = "mouthAction"
+    static let mouthAppBundleIdentifier = "mouthAppBundleIdentifier"
+    static let mouthAppPath = "mouthAppPath"
+    static let mouthAppDisplayName = "mouthAppDisplayName"
+    static let decoyImagePath = "decoyImagePath"
+    static let decoyImageBookmark = "decoyImageBookmark"
+    static let decoyImageDisplayName = "decoyImageDisplayName"
+    static let decoyDismissMethod = "decoyDismissMethod"
 
     // Legacy keys (migrated on load)
     static let legacyAirPodsProfile = "airPodsProfile"

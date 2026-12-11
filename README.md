@@ -12,12 +12,13 @@ ScreenVeil is a macOS menu bar privacy utility. It can use head-motion data from
 
 - **AirPods protection:** Blurs the screen when you look up or turn left or right. Looking down at a keyboard or notes does not trigger it.
 - **Headphone removal protection:** Hides the screen immediately when the AirPods stop providing motion data.
-- **Camera protection:** Detects no face, the user leaving, looking up, turning away, and a nearby second face.
+- **Camera protection:** With an external display connected, blurs when the person at the keyboard turns away or looks up, or when no face is close enough. Looking down does not blur. A distant face is ignored.
 - **Stable recovery:** Clears the blur automatically after one stable, forward-facing face returns.
 - **Four-point calibration:** Recalibrate AirPods by looking at each corner of the display and pressing Space.
 - **Presentation mode:** Pauses automatic protection for 5, 15, or 30 minutes while sharing content with someone.
 - **Manual protection:** Immediately hides the screen with `Control–Option–P` by default.
 - **Timed app switching:** Switches to a selected application after the screen has remained blurred for a chosen duration.
+- **Wide-open mouth:** After a two-step calibration, a deliberate wide-open mouth immediately switches to an app you chose or shows an image file you chose. No screenshot is taken, and there is no black-screen transition.
 - **Multiple displays:** Places privacy overlays on every connected display.
 - **Lock-state preservation:** If protection was stopped, unlocking the Mac does not start it again.
 
@@ -31,16 +32,23 @@ AirPods models with head-motion data include AirPods Pro, AirPods Max, AirPods 3
 
 ### Camera mode
 
-ScreenVeil uses Apple Vision to analyze face rectangles and head angles in low-resolution frames entirely on the Mac. The camera normally captures at 640×480 and up to about 5 FPS. Analysis runs at about 2 FPS while the screen is visible and up to about 5 FPS while it is blurred.
+ScreenVeil uses Apple Vision to analyze face rectangles, head angles, and the outer lip contour in low-resolution frames entirely on the Mac. This runs only while an external display is connected. With only the built-in display, camera face recognition stays off and the camera is not started for it.
 
-Protection is triggered when:
+The camera captures at 640×480. While face recognition is active it requests about 12 frames per second when the camera allows it, and analyzes those frames on the Mac.
 
-- the user leaves the frame or their apparent distance changes substantially;
-- the user looks up or turns left or right;
-- a second, sufficiently close face appears; or
-- the camera reference has not been established yet.
+The screen blurs when:
 
-The blur clears after one stable, forward-facing face returns. Opening the ScreenVeil menu temporarily reveals the menu area so protection can be disabled or presentation mode can be selected.
+- no face is large enough to be the person at the keyboard (face width in the frame; after mouth calibration this is tied to the face size measured at the desk);
+- that near face turns left or right, or looks up, past the pose threshold; or
+- the forward reference has not been established yet.
+
+Looking down does not blur the screen. A second face is not a separate trigger. The largest sufficiently near face is treated as the user; smaller, farther faces are ignored. The blur clears shortly after that near face is forward again.
+
+A wide-open mouth can immediately switch to an application you chose, or show an image file you chose in front of the displays. The switch does not use the black fade used by the blur-timeout action. The image does not cover the menu bar. Escape always removes it. Settings can also allow a click on the image to remove it; the menu command **Dismiss Decoy Image** removes it as well. The default is Escape or click. The image is a file you pick. ScreenVeil does not take a screenshot.
+
+Mouth calibration has two steps. First, behave normally at the display: look at the screen, look up and down, and move your gaze around the screen. Second, hold a wide-open mouth. The trigger sits between those two sets. If they overlap, ScreenVeil asks you to calibrate again and does not save a threshold. Only summary statistics are stored. Frames are not saved.
+
+Opening the ScreenVeil menu temporarily clears the blur so protection can be disabled or presentation mode can be selected. It does not remove a decoy image.
 
 ### No available sensor
 
