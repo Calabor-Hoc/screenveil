@@ -61,6 +61,20 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
     var blurAppBundleIdentifier: String?
     var blurAppPath: String?
     var blurAppDisplayName: String?
+    var mouthCalibration: MouthCalibrationResult?
+    var mouthAction: MouthAction = .switchApplication
+    var mouthAppBundleIdentifier: String?
+    var mouthAppPath: String?
+    var mouthAppDisplayName: String?
+    var decoyImagePath: String?
+    var decoyImageBookmark: Data?
+    var decoyImageDisplayName: String?
+    var decoyDismissMethod: DecoyDismissMethod = .escapeOrClick
+    let decoyImageOverlay = DecoyImageOverlay()
+    let mouthCalibrationController = MouthCalibrationWindowController()
+    var isMouthCalibrating = false
+    var mouthCalibrationOwnsCamera = false
+    var mouthCalibrationSampleHandler: ((Double, CGFloat) -> Void)?
     var privacyBlurForced = true
     var airPodsPrivacyIsLookingAway = false
     var airPodsRecenterStartedAt: Date?
@@ -553,6 +567,12 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
         }
         menuBarManager.onUseCameraPrivacy = { [weak self] in
             self?.toggleCameraPrivacyMode()
+        }
+        menuBarManager.onDismissDecoyImage = { [weak self] in
+            self?.dismissDecoyImage()
+        }
+        decoyImageOverlay.onVisibilityChange = { [weak self] isVisible in
+            self?.menuBarManager.setDecoyImageVisible(isVisible)
         }
         menuBarManager.onMenuVisibilityChanged = { [weak self] isOpen in
             self?.handlePrivacyMenuVisibilityChanged(isOpen)

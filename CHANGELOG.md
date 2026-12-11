@@ -5,6 +5,19 @@ All notable changes to ScreenVeil will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Wide-open mouth gesture that immediately switches to a user-chosen app or shows a user-chosen image file, with no black-screen transition and no screenshot
+- Two-step mouth calibration that saves only summary statistics and refuses a threshold when the normal and wide-open sets overlap
+- Decoy-image dismissal with Escape, an optional click, and the menu command Dismiss Decoy Image
+
+### Changed
+- Camera face recognition runs only while an external display is connected
+- Look-away blur uses yaw and upward pitch. Looking down does not blur
+- A distant face is excluded by its size in the frame, tightened after mouth calibration. A second face is no longer a separate trigger
+- Camera privacy capture requests about 12 FPS, and the blur clears shortly after the near face is forward again
+
 ## [1.0.0] - 2026-09-17
 
 - Added motion-gated AirPods yaw drift correction, stable neutral capture, and pose debounce to prevent false blur during long sessions.

@@ -128,22 +128,33 @@ class CameraPostureDetector: NSObject, PostureDetector {
     // Privacy fallback mode uses lightweight face rectangles and its own
     // automatic baseline, so it does not require posture calibration.
     private var privacyEvaluator = CameraPrivacyEvaluator()
+    private var mouthEvaluator = MouthGestureEvaluator()
+    private let mouthFlagLock = NSLock()
+    private var mouthGesturesEnabled = true
+    private var collectingMouthSamples = false
     private(set) var isPrivacyDetectionEnabled = false
     private var lastPrivacyBlurState: Bool?
     var onPrivacyStateChange: ((Bool) -> Void)?
+    /// Fires once per wide-open mouth after calibration. Frames are not retained.
+    var onMouthGesture: (() -> Void)?
+    /// Live calibration samples: openness and the near face width. No image data.
+    var onMouthCalibrationSample: ((Double, CGFloat) -> Void)?
 
     // Frame throttling
     private var lastFrameTime: Date = .distantPast
     var baseFrameInterval: TimeInterval = 0.25  // Configured frame interval (e.g., from detection mode)
 
-    /// Actual frame interval - faster when slouching for quicker recovery detection
+    /// Actual frame interval. Privacy mode keeps up with a ~12 FPS capture so a
+    /// wide-open mouth and a return to the display are seen quickly.
     private var frameInterval: TimeInterval {
         if isPrivacyDetectionEnabled {
-            // Two FPS while safe; up to five FPS while obscured so recovery is
-            // recognized quickly without keeping Vision busy continuously.
-            return privacyEvaluator.shouldBlur ? 0.2 : 0.5
+            return 1.0 / 12.0
         }
         return isCurrentlySlouching ? 0.1 : baseFrameInterval
+    }
+
+    private var captureFrameRate: Double {
+        isPrivacyDetectionEnabled ? 12 : 5
     }
 
     // MARK: - Away Detection
@@ -246,22 +257,94 @@ class CameraPostureDetector: NSObject, PostureDetector {
         isActive = false
         isMonitoring = false
         isPrivacyDetectionEnabled = false
-        privacyEvaluator.reset()
-        lastPrivacyBlurState = nil
+        setMouthSampleCollectionEnabled(false)
+        setMouthGesturesEnabled(true)
+        captureQueue.async { [weak self] in
+            self?.privacyEvaluator.reset()
+            self?.lastPrivacyBlurState = nil
+        }
         consecutiveNoDetectionFrames = 0
         isAway = false
     }
 
     func enablePrivacyDetection() {
-        privacyEvaluator.reset()
-        lastPrivacyBlurState = nil
         isPrivacyDetectionEnabled = true
+        captureQueue.async { [weak self] in
+            self?.privacyEvaluator.reset()
+            self?.lastPrivacyBlurState = nil
+        }
+        refreshCaptureFrameRate()
+    }
+
+    /// Raises an already-running session to the privacy frame rate. A session
+    /// that has not been created yet picks up the rate in `setupCamera()`.
+    private func refreshCaptureFrameRate() {
+        sessionQueue.async { [weak self] in
+            guard let self,
+                  let device = (self.captureSession?.inputs.first as? AVCaptureDeviceInput)?.device else { return }
+            self.applyCaptureFrameRate(to: device)
+        }
     }
 
     func disablePrivacyDetection() {
         isPrivacyDetectionEnabled = false
-        privacyEvaluator.reset()
-        lastPrivacyBlurState = nil
+        captureQueue.async { [weak self] in
+            self?.privacyEvaluator.reset()
+            self?.lastPrivacyBlurState = nil
+        }
+    }
+
+    /// Installs locally saved mouth statistics and the at-desk face width.
+    /// The evaluator is only read on the capture queue, so the update is queued there.
+    func applyMouthCalibration(_ calibration: MouthCalibrationResult?) {
+        captureQueue.async { [weak self] in
+            guard let self else { return }
+            self.mouthEvaluator.calibration = calibration
+            self.mouthEvaluator.rearm()
+            self.privacyEvaluator.setCalibratedOwnerFaceWidth(
+                calibration.map { CGFloat($0.nearFaceWidth) }
+            )
+        }
+    }
+
+    /// Calibration poses must not fire the gesture. The flag is read on the capture queue.
+    func setMouthGesturesEnabled(_ enabled: Bool) {
+        mouthFlagLock.lock()
+        mouthGesturesEnabled = enabled
+        mouthFlagLock.unlock()
+        if !enabled {
+            captureQueue.async { [weak self] in
+                self?.mouthEvaluator.rearm()
+            }
+        }
+    }
+
+    /// While true, near-face openness is forwarded for calibration. No frames are stored.
+    func setMouthSampleCollectionEnabled(_ enabled: Bool) {
+        mouthFlagLock.lock()
+        collectingMouthSamples = enabled
+        mouthFlagLock.unlock()
+    }
+
+    private func mouthGesturesAreEnabled() -> Bool {
+        mouthFlagLock.lock()
+        defer { mouthFlagLock.unlock() }
+        return mouthGesturesEnabled
+    }
+
+    private func mouthSamplesAreBeingCollected() -> Bool {
+        mouthFlagLock.lock()
+        defer { mouthFlagLock.unlock() }
+        return collectingMouthSamples
+    }
+
+    func currentPrivacyShouldBlur(completion: @escaping (Bool) -> Void) {
+        captureQueue.async { [weak self] in
+            let shouldBlur = self?.privacyEvaluator.shouldBlur ?? true
+            DispatchQueue.main.async {
+                completion(shouldBlur)
+            }
+        }
     }
 
     // MARK: - Calibration
@@ -383,17 +466,7 @@ class CameraPostureDetector: NSObject, PostureDetector {
             return
         }
 
-        // Reduce the sensor/ISP workload as well as throttling Vision. Some
-        // virtual or external cameras reject frame-duration changes, so only
-        // apply this when the active format explicitly supports 5 FPS.
-        if selectedCamera.activeFormat.videoSupportedFrameRateRanges.contains(where: {
-            $0.minFrameRate <= 5 && $0.maxFrameRate >= 5
-        }), (try? selectedCamera.lockForConfiguration()) != nil {
-            let duration = CMTime(value: 1, timescale: 5)
-            selectedCamera.activeVideoMinFrameDuration = duration
-            selectedCamera.activeVideoMaxFrameDuration = duration
-            selectedCamera.unlockForConfiguration()
-        }
+        applyCaptureFrameRate(to: selectedCamera)
 
         selectedCameraID = selectedCamera.uniqueID
         session.addInput(input)
@@ -486,6 +559,7 @@ class CameraPostureDetector: NSObject, PostureDetector {
             }
 
             self.selectedCameraID = cameraID
+            self.applyCaptureFrameRate(to: camera)
             session.addInput(input)
 
             session.commitConfiguration()
@@ -523,26 +597,45 @@ class CameraPostureDetector: NSObject, PostureDetector {
         }
     }
 
+    private func applyCaptureFrameRate(to device: AVCaptureDevice) {
+        let target = captureFrameRate
+        let ranges = device.activeFormat.videoSupportedFrameRateRanges
+        let matching = ranges.first { $0.minFrameRate <= target && $0.maxFrameRate >= target }
+        let supported = matching ?? ranges.max { $0.maxFrameRate < $1.maxFrameRate }
+        guard let range = supported else { return }
+        let fps = min(max(target, range.minFrameRate), range.maxFrameRate)
+        guard fps > 0, (try? device.lockForConfiguration()) != nil else { return }
+        let timescale = max(Int32(1), Int32(fps.rounded()))
+        let duration = CMTime(value: 1, timescale: timescale)
+        device.activeVideoMinFrameDuration = duration
+        device.activeVideoMaxFrameDuration = duration
+        device.unlockForConfiguration()
+    }
+
     private func processPrivacyFrame(_ pixelBuffer: CVPixelBuffer) {
+        let imageSize = CGSize(
+            width: CVPixelBufferGetWidth(pixelBuffer),
+            height: CVPixelBufferGetHeight(pixelBuffer)
+        )
         let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
-        let request = VNDetectFaceRectanglesRequest { [weak self] request, _ in
+        let request = VNDetectFaceLandmarksRequest { [weak self] request, _ in
             guard let self else { return }
             let observations = request.results as? [VNFaceObservation] ?? []
-            let faces = observations.map {
+            let faces = observations.map { observation in
                 CameraPrivacyFace(
-                    boundingBox: $0.boundingBox,
-                    yaw: $0.yaw?.doubleValue ?? 0,
+                    boundingBox: observation.boundingBox,
+                    yaw: observation.yaw?.doubleValue ?? 0,
                     // Vision defines positive pitch as nodding down. The
                     // privacy evaluator uses positive pitch for looking up.
-                    pitch: -($0.pitch?.doubleValue ?? 0)
+                    pitch: -(observation.pitch?.doubleValue ?? 0),
+                    mouthOpenness: self.mouthOpenness(for: observation, imageSize: imageSize)
                 )
             }
+            // The pixel buffer is not retained past this callback.
             self.reportPrivacyFaces(faces)
         }
-        // Revision 3 is the first face-rectangle revision that reports pitch
-        // alongside yaw. Keep the choice explicit so look-up detection works
-        // even if Vision's default request revision changes.
-        request.revision = VNDetectFaceRectanglesRequestRevision3
+        // Landmarks revision 3 reports yaw and pitch with the outer lip contour.
+        request.revision = VNDetectFaceLandmarksRequestRevision3
         do {
             try handler.perform([request])
         } catch {
@@ -552,13 +645,44 @@ class CameraPostureDetector: NSObject, PostureDetector {
         }
     }
 
+    /// Outer-lip height over mouth width, in image space. Nothing is written to disk.
+    private func mouthOpenness(for observation: VNFaceObservation, imageSize: CGSize) -> Double? {
+        guard imageSize.width > 1, imageSize.height > 1,
+              let outerLips = observation.landmarks?.outerLips else { return nil }
+        let points = outerLips.pointsInImage(imageSize: imageSize).map {
+            MouthLandmarkPoint(x: Double($0.x), y: Double($0.y))
+        }
+        return MouthOpenness.outerContourRatio(points, roll: observation.roll?.doubleValue ?? 0)
+    }
+
     private func reportPrivacyFaces(_ faces: [CameraPrivacyFace]) {
-        let result = privacyEvaluator.process(faces: faces)
-        guard lastPrivacyBlurState != result.shouldBlur else { return }
-        lastPrivacyBlurState = result.shouldBlur
+        let timestamp = Date()
+        let result = privacyEvaluator.process(faces: faces, at: timestamp)
+        let triggeredMouth = mouthGesturesAreEnabled()
+            && mouthEvaluator.process(openness: result.mouthOpenness, at: timestamp)
+        let blurChanged = lastPrivacyBlurState != result.shouldBlur
+        if blurChanged {
+            lastPrivacyBlurState = result.shouldBlur
+        }
+        let sample: (Double, CGFloat)? = {
+            guard mouthSamplesAreBeingCollected(),
+                  let openness = result.mouthOpenness,
+                  let width = result.ownerFaceWidth else { return nil }
+            return (openness, width)
+        }()
+        guard blurChanged || triggeredMouth || sample != nil else { return }
+
         DispatchQueue.main.async { [weak self] in
             guard let self, self.isPrivacyDetectionEnabled else { return }
-            self.onPrivacyStateChange?(result.shouldBlur)
+            if let sample {
+                self.onMouthCalibrationSample?(sample.0, sample.1)
+            }
+            if triggeredMouth, self.onMouthCalibrationSample == nil {
+                self.onMouthGesture?()
+            }
+            if blurChanged {
+                self.onPrivacyStateChange?(result.shouldBlur)
+            }
         }
     }
 

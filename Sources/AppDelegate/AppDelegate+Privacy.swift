@@ -230,26 +230,15 @@ extension AppDelegate {
         presentationEndsAt = nil
         privacyMode = .camera
         privacyLockIsManual = false
-        // Camera startup and baseline collection are fail-closed.
-        privacyBlurForced = true
-        updateBlur()
-        syncPrivacyMenuState()
 
         guard !cameraDetector.getAvailableCameras().isEmpty else {
             enterPrivacyOffMode()
             return
         }
 
-        cameraDetector.enablePrivacyDetection()
-        cameraDetector.start { [weak self] success, error in
-            Task { @MainActor in
-                guard let self, self.privacyMode == .camera else { return }
-                if !success {
-                    os_log(.error, log: privacyLog, "Camera privacy failed: %{public}@", error ?? "unknown error")
-                    self.enterPrivacyOffMode()
-                }
-            }
-        }
+        // Face recognition runs only with an external display. Startup is
+        // fail-closed once that display is connected.
+        refreshCameraFaceRecognitionForDisplays()
         os_log(.info, log: privacyLog, "Privacy mode: camera")
     }
 
@@ -280,7 +269,7 @@ extension AppDelegate {
     }
 
     func handleCameraPrivacyStateChange(_ shouldBlur: Bool) {
-        guard privacyMode == .camera else { return }
+        guard privacyMode == .camera, !isMouthCalibrating else { return }
         privacyBlurForced = shouldBlur
         updateBlur()
         syncPrivacyMenuState()
@@ -360,7 +349,8 @@ extension AppDelegate {
             isBlurred: isBlurred,
             presentationEndsAt: presentationEndsAt,
             airPodsProtectionSelected: airPodsProtectionSelected,
-            canRecenterAirPods: airPodsProtectionSelected
+            canRecenterAirPods: airPodsProtectionSelected,
+            cameraWaitingForDisplay: privacyMode == .camera && !DisplayMonitor.hasExternalDisplay()
         )
         if privacyMode == .airPods {
             if airPodsRecenterStartedAt != nil {

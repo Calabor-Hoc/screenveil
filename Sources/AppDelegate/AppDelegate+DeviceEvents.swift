@@ -96,6 +96,7 @@ extension AppDelegate {
 
     func handleDisplayConfigurationChange() async {
         rebuildOverlayWindows()
+        refreshCameraFaceRecognitionForDisplays()
 
         guard state != .disabled else { return }
 
