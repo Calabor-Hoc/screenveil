@@ -67,7 +67,7 @@ struct MouthCalibrationResult: Codable, Equatable {
     var calibratedAt: Date
 }
 
-enum MouthCalibrationFailure: Equatable {
+enum MouthCalibrationFailure: Error, Equatable {
     case notEnoughNormalSamples(count: Int, required: Int)
     case notEnoughOpenSamples(count: Int, required: Int)
     case distributionsOverlap(normalHigh: Double, openLow: Double)
