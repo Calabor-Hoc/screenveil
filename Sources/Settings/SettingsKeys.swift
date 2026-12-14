@@ -34,6 +34,7 @@ enum SettingsKeys {
     static let blurAppPath = "blurAppPath"
     static let blurAppDisplayName = "blurAppDisplayName"
     static let mouthCalibration = "mouthCalibration"
+    static let lookAwayCalibration = "lookAwayCalibration"
     static let mouthAction = "mouthAction"
     static let mouthAppBundleIdentifier = "mouthAppBundleIdentifier"
     static let mouthAppPath = "mouthAppPath"

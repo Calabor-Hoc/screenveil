@@ -13,8 +13,10 @@
 set -e
 
 # Configuration
-APP_NAME="ScreenVeil"
-BUNDLE_ID="com.jzymessi.screenveil"
+# User-facing name and id. Must stay distinct from upstream ScreenVeil
+# (com.jzymessi.screenveil) so both apps can be installed without sharing settings.
+APP_NAME="DeskShade"
+BUNDLE_ID="com.calaborhoc.deskshade"
 VERSION="1.0.0"
 BUILD_NUMBER="1"
 MIN_MACOS="13.0"
@@ -169,11 +171,11 @@ cat > "$CONTENTS/Info.plist" << EOF
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.healthcare-fitness</string>
     <key>NSCameraUsageDescription</key>
-    <string>ScreenVeil uses on-device face detection to hide the screen when you look away, leave your desk, or another person approaches. Camera frames are not stored or sent anywhere.</string>
+    <string>DeskShade uses on-device face detection to hide the screen when you look away. Camera frames are not stored or sent anywhere.</string>
     <key>NSMotionUsageDescription</key>
-    <string>ScreenVeil uses AirPods head motion to hide the screen when you look up or turn away.</string>
+    <string>DeskShade uses AirPods head motion to hide the screen when you look up or turn away.</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>ScreenVeil uses Bluetooth to detect paired AirPods for head motion tracking.</string>
+    <string>DeskShade uses Bluetooth to detect paired AirPods for head motion tracking.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>CFBundleIconFile</key>
@@ -218,8 +220,8 @@ if [ -f "$SCRIPT_DIR/AppIcon.icon/icon.json" ]; then
         --output-format human-readable-text > /dev/null 2>&1; then
         INSTALLED_ASSETS="/Applications/ScreenVeil.app/Contents/Resources/Assets.car"
         if [ -f "$INSTALLED_ASSETS" ]; then
-            echo "Icon service unavailable; reusing the installed ScreenVeil icon catalog..."
-            cp "$INSTALLED_ASSETS" "$RESOURCES_DIR/Assets.car"
+            echo "Icon service unavailable. Not copying the installed ScreenVeil icon."
+            echo -e "${YELLOW}Warning: app icon was not compiled. The menu bar icon is still DeskShade's shade glyph.${NC}"
         else
             echo -e "${RED}Error: Failed to compile the ScreenVeil app icon.${NC}"
             exit 1

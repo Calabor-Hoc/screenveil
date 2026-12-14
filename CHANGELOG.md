@@ -8,11 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Look-away blur calibration that records normal head motion at the display and blurs only past that range. Looking down is not part of the blur threshold
+- DeskShade name, bundle identifier `com.calaborhoc.deskshade`, and a roller-shade menu bar icon so this build can sit beside ScreenVeil
 - Wide-open mouth gesture that immediately switches to a user-chosen app or shows a user-chosen image file, with no black-screen transition and no screenshot
 - Two-step mouth calibration that saves only summary statistics and refuses a threshold when the normal and wide-open sets overlap
 - Decoy-image dismissal with Escape, an optional click, and the menu command Dismiss Decoy Image
 
 ### Changed
+- Uncalibrated look-away blur uses a wider fixed turn threshold, about 35° of yaw, instead of about 20°
 - Camera face recognition runs only while an external display is connected
 - Look-away blur uses yaw and upward pitch. Looking down does not blur
 - A distant face is excluded by its size in the frame, tightened after mouth calibration. A second face is no longer a separate trigger

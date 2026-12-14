@@ -67,8 +67,8 @@ final class PrivacyRuntimeTests: XCTestCase {
     func testTurnAndMissingFaceTriggerAndRequireStableRecovery() {
         var evaluator = calibratedEvaluator()
         _ = evaluator.process(faces: [face()], at: base.addingTimeInterval(1.3))
-        _ = evaluator.process(faces: [face(yaw: 0.6)], at: base.addingTimeInterval(1.4))
-        XCTAssertTrue(evaluator.process(faces: [face(yaw: 0.6)], at: base.addingTimeInterval(2.0)).shouldBlur)
+        _ = evaluator.process(faces: [face(yaw: 0.85)], at: base.addingTimeInterval(1.4))
+        XCTAssertTrue(evaluator.process(faces: [face(yaw: 0.85)], at: base.addingTimeInterval(2.0)).shouldBlur)
         XCTAssertTrue(evaluator.process(faces: [face()], at: base.addingTimeInterval(2.1)).shouldBlur)
         XCTAssertFalse(evaluator.process(faces: [face()], at: base.addingTimeInterval(3.2)).shouldBlur)
 
@@ -79,9 +79,9 @@ final class PrivacyRuntimeTests: XCTestCase {
     func testRecoveryAllowsNormalVisionPoseJitter() {
         var evaluator = calibratedEvaluator()
         _ = evaluator.process(faces: [face()], at: base.addingTimeInterval(1.3))
-        _ = evaluator.process(faces: [face(yaw: 0.6)], at: base.addingTimeInterval(1.4))
+        _ = evaluator.process(faces: [face(yaw: 0.85)], at: base.addingTimeInterval(1.4))
         XCTAssertTrue(evaluator.process(
-            faces: [face(yaw: 0.6)],
+            faces: [face(yaw: 0.85)],
             at: base.addingTimeInterval(2.0)
         ).shouldBlur)
 
@@ -104,12 +104,22 @@ final class PrivacyRuntimeTests: XCTestCase {
         ).shouldBlur)
 
         _ = evaluator.process(
-            faces: [face(y: 0.58, pitch: 0.4)],
+            faces: [face(y: 0.58, pitch: 0.70)],
             at: base.addingTimeInterval(2.1)
         )
         XCTAssertTrue(evaluator.process(
-            faces: [face(y: 0.58, pitch: 0.4)],
+            faces: [face(y: 0.58, pitch: 0.70)],
             at: base.addingTimeInterval(2.7)
+        ).shouldBlur)
+    }
+
+    func testSlightHeadTurnDoesNotBlur() {
+        var evaluator = calibratedEvaluator()
+        _ = evaluator.process(faces: [face()], at: base.addingTimeInterval(1.3))
+        _ = evaluator.process(faces: [face(yaw: 0.40)], at: base.addingTimeInterval(1.4))
+        XCTAssertFalse(evaluator.process(
+            faces: [face(yaw: 0.40)],
+            at: base.addingTimeInterval(2.2)
         ).shouldBlur)
     }
 
@@ -206,9 +216,9 @@ final class PrivacyRuntimeTests: XCTestCase {
     func testLookAwayClearsQuicklyWhenFacingTheDisplayAgain() {
         var evaluator = calibratedEvaluator()
         _ = evaluator.process(faces: [face()], at: base.addingTimeInterval(1.3))
-        _ = evaluator.process(faces: [face(yaw: 0.6)], at: base.addingTimeInterval(1.4))
+        _ = evaluator.process(faces: [face(yaw: 0.85)], at: base.addingTimeInterval(1.4))
         XCTAssertTrue(evaluator.process(
-            faces: [face(yaw: 0.6)],
+            faces: [face(yaw: 0.85)],
             at: base.addingTimeInterval(1.66)
         ).shouldBlur)
         XCTAssertTrue(evaluator.process(

@@ -269,7 +269,7 @@ extension AppDelegate {
     }
 
     func handleCameraPrivacyStateChange(_ shouldBlur: Bool) {
-        guard privacyMode == .camera, !isMouthCalibrating else { return }
+        guard privacyMode == .camera, !isMouthCalibrating, !isLookAwayCalibrating else { return }
         privacyBlurForced = shouldBlur
         updateBlur()
         syncPrivacyMenuState()

@@ -120,6 +120,7 @@ final class MouthGestureTests: XCTestCase {
             calibratedAt: Date(timeIntervalSince1970: 10)
         )
         var evaluator = MouthGestureEvaluator()
+        evaluator.calibration = calibration
         evaluator.confirmDelay = 0.10
         let start = Date(timeIntervalSince1970: 100)
 

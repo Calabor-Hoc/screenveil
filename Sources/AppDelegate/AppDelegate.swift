@@ -72,6 +72,11 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
     var decoyDismissMethod: DecoyDismissMethod = .escapeOrClick
     let decoyImageOverlay = DecoyImageOverlay()
     let mouthCalibrationController = MouthCalibrationWindowController()
+    var lookAwayCalibration: LookAwayCalibrationResult?
+    let lookAwayCalibrationController = LookAwayCalibrationWindowController()
+    var isLookAwayCalibrating = false
+    var lookAwayCalibrationOwnsCamera = false
+    var lookAwayCalibrationSampleHandler: ((Double, Double, CGFloat) -> Void)?
     var isMouthCalibrating = false
     var mouthCalibrationOwnsCamera = false
     var mouthCalibrationSampleHandler: ((Double, CGFloat) -> Void)?

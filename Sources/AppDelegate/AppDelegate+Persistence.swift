@@ -42,6 +42,11 @@ extension AppDelegate {
         defaults.set(decoyImageBookmark, forKey: SettingsKeys.decoyImageBookmark)
         defaults.set(decoyImageDisplayName, forKey: SettingsKeys.decoyImageDisplayName)
         defaults.set(decoyDismissMethod.rawValue, forKey: SettingsKeys.decoyDismissMethod)
+        if let lookAwayCalibration, let data = try? JSONEncoder().encode(lookAwayCalibration) {
+            defaults.set(data, forKey: SettingsKeys.lookAwayCalibration)
+        } else {
+            defaults.removeObject(forKey: SettingsKeys.lookAwayCalibration)
+        }
         if let cameraID = selectedCameraID {
             defaults.set(cameraID, forKey: SettingsKeys.lastCameraID)
         }
@@ -123,6 +128,10 @@ extension AppDelegate {
         decoyImageDisplayName = defaults.string(forKey: SettingsKeys.decoyImageDisplayName)
         if let method = defaults.string(forKey: SettingsKeys.decoyDismissMethod).flatMap(DecoyDismissMethod.init(rawValue:)) {
             decoyDismissMethod = method
+        }
+        if let data = defaults.data(forKey: SettingsKeys.lookAwayCalibration),
+           let calibration = try? JSONDecoder().decode(LookAwayCalibrationResult.self, from: data) {
+            lookAwayCalibration = calibration
         }
     }
 

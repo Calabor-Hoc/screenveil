@@ -1,3 +1,7 @@
+# DeskShade
+
+This fork builds as **DeskShade** (`com.calaborhoc.deskshade`) so it can be installed next to the original ScreenVeil. The menu bar icon is a screen with a roller shade, and the menu bar label reads DeskShade.
+
 # ScreenVeil
 
 **English** | [简体中文](README.zh-CN.md)

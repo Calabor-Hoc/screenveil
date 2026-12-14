@@ -1,3 +1,7 @@
+# DeskShade
+
+这个分支构建成 **DeskShade**（`com.calaborhoc.deskshade`），可以和原来的 ScreenVeil 一起安装。菜单栏图标是一块带卷帘的屏幕，旁边写着 DeskShade。
+
 # ScreenVeil
 
 [English](README.md) | **简体中文**

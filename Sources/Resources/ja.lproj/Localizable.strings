@@ -1,4 +1,4 @@
-/* ScreenVeil - Japanese Localizable Strings */
+/* DeskShade - Japanese Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "再キャリブレーション";
 "menu.analytics" = "統計";
 "menu.settings" = "設定";
-"menu.support" = "ScreenVeil を支援";
+"menu.support" = "DeskShade を支援";
 "menu.quit" = "終了";
 "menu.checkForUpdates" = "アップデートを確認…";
 "menu.privacyLock" = "今すぐ画面を隠す";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "30分間";
 "menu.endPresentation" = "プレゼンテーションモードを終了";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "ScreenVeil を終了";
+"appmenu.quit" = "DeskShade を終了";
 "appmenu.closeWindow" = "ウインドウを閉じる";
 "appmenu.file" = "ファイル";
 "appmenu.edit" = "編集";
@@ -179,11 +179,11 @@
 "settings.detection" = "検出";
 "settings.detection.help" = "応答速度とバッテリーのバランス。高速は素早く検出し、省エネはバッテリーを節約します。";
 "settings.launchAtLogin" = "ログイン時に起動";
-"settings.launchAtLogin.help" = "ログイン時に ScreenVeil を自動的に起動";
+"settings.launchAtLogin.help" = "ログイン時に DeskShade を自動的に起動";
 "settings.autoUpdates" = "自動アップデート";
 "settings.autoUpdates.help" = "バックグラウンドで新しいバージョンを確認し、インストールを提案";
 "settings.showInDock" = "Dock に表示";
-"settings.showInDock.help" = "ScreenVeil を Dock と Cmd+Tab に表示";
+"settings.showInDock.help" = "DeskShade を Dock と Cmd+Tab に表示";
 "settings.blurWhenAway" = "離席時にぼかす";
 "settings.blurWhenAway.help.camera" = "離席時に完全なぼかしを適用";
 "settings.blurWhenAway.help.airpods" = "離席時に完全なぼかしを適用。カメラでの検出時のみ利用可能です。";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "アプリを選択";
 "settings.blurAppSwitch.choose" = "選択";
 "settings.blurAppSwitch.chooseTitle" = "対象アプリを選択";
-"settings.blurAppSwitch.chooseMessage" = "画面のぼかしが選択時間続くと、ScreenVeil はこのアプリへ切り替えます。";
+"settings.blurAppSwitch.chooseMessage" = "画面のぼかしが選択時間続くと、DeskShade はこのアプリへ切り替えます。";
 "settings.viewOnGitHub" = "GitHub で見る";
 "settings.joinDiscord" = "Discord に参加";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "ScreenVeil へようこそ";
+"onboarding.title" = "DeskShade へようこそ";
 "onboarding.subtitle" = "姿勢の追跡方法を選択してください";
 "onboarding.selectCamera" = "カメラを選択";
 "onboarding.pairedAirPods" = "ペアリング済み AirPods";
@@ -264,7 +264,7 @@
 "settings.mouthGesture.noImage" = "画像を選択";
 "settings.mouthGesture.chooseImage" = "選択";
 "settings.mouthGesture.chooseImageTitle" = "ダミー画像を選択";
-"settings.mouthGesture.chooseImageMessage" = "画像ファイルを選びます。ScreenVeil はスクリーンショットを撮りません。";
+"settings.mouthGesture.chooseImageMessage" = "画像ファイルを選びます。DeskShade はスクリーンショットを撮りません。";
 "settings.mouthGesture.dismiss" = "画像を消す";
 "settings.mouthGesture.dismiss.escape" = "Escape";
 "settings.mouthGesture.dismiss.escapeOrClick" = "Escape またはクリック";
@@ -295,3 +295,24 @@
 "calibration.mouth.retry" = "最初から";
 "calibration.mouth.done" = "完了";
 "calibration.mouth.cameraFailed" = "カメラを開始できませんでした。カメラへのアクセスを許可してやり直してください。映像は保存されていません。";
+
+"settings.lookAway.calibrate" = "そらしぼかしを較正";
+"settings.lookAway.recalibrate" = "そらしぼかしを再較正";
+"settings.lookAway.notCalibrated" = "未較正です。通常の範囲を記録するまでは、約 35° の固定限度を使います。";
+"settings.lookAway.calibrated" = "較正済み。通常の向きから約 %.0f° を超えるとぼかします。";
+"settings.lookAway.detail" = "外付けディスプレイで作業しているときの頭の動きを記録します。その範囲内ではぼかしません。下を向いてもぼかしません。この Mac には集計値だけを保存します。";
+"calibration.lookAway.title" = "そらしぼかしを較正";
+"calibration.lookAway.privacyNote" = "この Mac に保存されるのは集計値だけです。カメラ映像は保存、録画、アップロードされません。";
+"calibration.lookAway.detail" = "外付けディスプレイの前に座ってください。約 12 秒、作業中と同じように画面を見てください。中央、左右、少し上です。下を向いてもかまいません。下を向いてもぼかしません。別のパソコンのほうは向かないでください。";
+"calibration.lookAway.start" = "記録を開始";
+"calibration.lookAway.recording" = "通常の頭の動きを記録しています…";
+"calibration.lookAway.samples" = "サンプル: %d";
+"calibration.lookAway.seconds" = "残り %d 秒";
+"calibration.lookAway.notEnough" = "近い顔のサンプルが足りません（%d / %d）。近づいて外付け画面を向き、やり直してください。映像は保存されていません。";
+"calibration.lookAway.tooStill" = "頭がほとんど動いていません（約 %.0f°）。記録中に画面の範囲を見回してからやり直してください。結果は保存されていません。";
+"calibration.lookAway.tooWide" = "この記録には大きな振り向きが含まれます（約 %.0f°）。この画面を普通に見ている範囲だけを記録し、別のパソコンのほうは向かないでください。結果は保存されていません。";
+"calibration.lookAway.successTitle" = "較正を保存しました";
+"calibration.lookAway.success" = "通常の動きは約 %.0f° までです。約 %.0f° を超えるとぼかします。下を向いてもぼかしません。保存したのはこの統計だけです。";
+"calibration.lookAway.retry" = "やり直す";
+"calibration.lookAway.done" = "完了";
+"calibration.lookAway.cameraFailed" = "カメラを開始できませんでした。カメラへのアクセスを許可してやり直してください。映像は保存されていません。";

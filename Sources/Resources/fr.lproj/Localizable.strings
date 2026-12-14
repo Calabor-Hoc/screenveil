@@ -1,4 +1,4 @@
-/* ScreenVeil - French Localizable Strings */
+/* DeskShade - French Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "Recalibrer";
 "menu.analytics" = "Statistiques";
 "menu.settings" = "Réglages";
-"menu.support" = "Soutenir ScreenVeil";
+"menu.support" = "Soutenir DeskShade";
 "menu.quit" = "Quitter";
 "menu.checkForUpdates" = "Rechercher des mises à jour…";
 "menu.privacyLock" = "Masquer l’écran maintenant";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "Pendant 30 minutes";
 "menu.endPresentation" = "Quitter le mode présentation";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "Quitter ScreenVeil";
+"appmenu.quit" = "Quitter DeskShade";
 "appmenu.closeWindow" = "Fermer la fenêtre";
 "appmenu.file" = "Fichier";
 "appmenu.edit" = "Édition";
@@ -179,11 +179,11 @@
 "settings.detection" = "Détection";
 "settings.detection.help" = "Équilibre entre réactivité et batterie. Réactif détecte rapidement, Performance économise la batterie.";
 "settings.launchAtLogin" = "Lancer au démarrage";
-"settings.launchAtLogin.help" = "Démarrer ScreenVeil automatiquement à l'ouverture de session";
+"settings.launchAtLogin.help" = "Démarrer DeskShade automatiquement à l'ouverture de session";
 "settings.autoUpdates" = "Mises à jour automatiques";
 "settings.autoUpdates.help" = "Rechercher les nouvelles versions en arrière-plan et proposer de les installer";
 "settings.showInDock" = "Montrer dans le Dock";
-"settings.showInDock.help" = "Garde ScreenVeil visible dans le Dock et avec Cmd+Tab";
+"settings.showInDock.help" = "Garde DeskShade visible dans le Dock et avec Cmd+Tab";
 "settings.blurWhenAway" = "Flouter en cas d'absence";
 "settings.blurWhenAway.help.camera" = "Applique un flou complet lorsque vous vous éloignez de l'écran";
 "settings.blurWhenAway.help.airpods" = "Applique un flou complet lorsque vous vous absentez. Disponible uniquement avec la détection par caméra.";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "Choisir une app";
 "settings.blurAppSwitch.choose" = "Choisir";
 "settings.blurAppSwitch.chooseTitle" = "Choisir l’application cible";
-"settings.blurAppSwitch.chooseMessage" = "ScreenVeil basculera vers cette application lorsque l’écran restera flouté pendant la durée choisie.";
+"settings.blurAppSwitch.chooseMessage" = "DeskShade basculera vers cette application lorsque l’écran restera flouté pendant la durée choisie.";
 "settings.viewOnGitHub" = "Voir sur GitHub";
 "settings.joinDiscord" = "Rejoindre Discord";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "Bienvenue dans ScreenVeil";
+"onboarding.title" = "Bienvenue dans DeskShade";
 "onboarding.subtitle" = "Choisissez comment surveiller votre posture";
 "onboarding.selectCamera" = "Sélectionner la caméra";
 "onboarding.pairedAirPods" = "AirPods jumelés";
@@ -259,12 +259,12 @@
 "settings.mouthGesture.target" = "Application";
 "settings.mouthGesture.noApp" = "Choisir une app";
 "settings.mouthGesture.chooseAppTitle" = "Choisir une application";
-"settings.mouthGesture.chooseAppMessage" = "ScreenVeil passe immédiatement à cette application lorsque vous ouvrez grand la bouche. Il n’y a pas de fondu au noir.";
+"settings.mouthGesture.chooseAppMessage" = "DeskShade passe immédiatement à cette application lorsque vous ouvrez grand la bouche. Il n’y a pas de fondu au noir.";
 "settings.mouthGesture.image" = "Fichier image";
 "settings.mouthGesture.noImage" = "Choisir une image";
 "settings.mouthGesture.chooseImage" = "Choisir";
 "settings.mouthGesture.chooseImageTitle" = "Choisir l’image factice";
-"settings.mouthGesture.chooseImageMessage" = "Choisissez un fichier image. ScreenVeil ne fait pas de capture d’écran.";
+"settings.mouthGesture.chooseImageMessage" = "Choisissez un fichier image. DeskShade ne fait pas de capture d’écran.";
 "settings.mouthGesture.dismiss" = "Retirer l’image";
 "settings.mouthGesture.dismiss.escape" = "Échap";
 "settings.mouthGesture.dismiss.escapeOrClick" = "Échap ou clic";
@@ -295,3 +295,24 @@
 "calibration.mouth.retry" = "Recommencer";
 "calibration.mouth.done" = "Terminé";
 "calibration.mouth.cameraFailed" = "La caméra n’a pas pu démarrer. Autorisez l’accès à la caméra et réessayez. Aucune image n’a été enregistrée.";
+
+"settings.lookAway.calibrate" = "Étalonner le flou quand on se détourne";
+"settings.lookAway.recalibrate" = "Étalonner à nouveau";
+"settings.lookAway.notCalibrated" = "Pas étalonné. Tant qu’une plage normale n’est pas enregistrée, le flou utilise une limite fixe d’environ 35°.";
+"settings.lookAway.calibrated" = "Étalonné. L’écran se floute après environ %.0f° depuis la vue normale.";
+"settings.lookAway.detail" = "Enregistrez les mouvements de la tête pendant le travail sur l’écran externe. Un mouvement dans cette plage ne floute pas. Baisser les yeux ne floute jamais. Seul le résumé est enregistré sur ce Mac.";
+"calibration.lookAway.title" = "Étalonner le flou";
+"calibration.lookAway.privacyNote" = "Seuls des chiffres résumés sont enregistrés sur ce Mac. Les images de la caméra ne sont ni enregistrées, ni filmées, ni envoyées.";
+"calibration.lookAway.detail" = "Asseyez-vous devant l’écran externe. Pendant environ 12 secondes, regardez l’écran comme au travail : centre, gauche, droite, et un peu vers le haut. Vous pouvez baisser les yeux ; cela ne floute pas. Ne vous tournez pas vers un autre ordinateur.";
+"calibration.lookAway.start" = "Commencer l’enregistrement";
+"calibration.lookAway.recording" = "Enregistrement du mouvement normal…";
+"calibration.lookAway.samples" = "Échantillons : %d";
+"calibration.lookAway.seconds" = "%d secondes restantes";
+"calibration.lookAway.notEnough" = "Pas assez d’échantillons d’un visage proche (%d / %d). Rapprochez-vous, regardez l’écran externe et réessayez. Aucune image n’a été enregistrée.";
+"calibration.lookAway.tooStill" = "La tête a à peine bougé (environ %.0f°). Regardez autour de l’écran pendant l’enregistrement, puis réessayez. Rien n’a été enregistré.";
+"calibration.lookAway.tooWide" = "Cet enregistrement contient un grand tournant (environ %.0f°). N’enregistrez que la vision normale de cet écran, pas un tournant vers un autre ordinateur. Rien n’a été enregistré.";
+"calibration.lookAway.successTitle" = "Étalonnage enregistré";
+"calibration.lookAway.success" = "Le mouvement normal a atteint environ %.0f°. L’écran se floute après environ %.0f°. Baisser les yeux ne floute pas. Seules ces statistiques ont été enregistrées.";
+"calibration.lookAway.retry" = "Réessayer";
+"calibration.lookAway.done" = "Terminé";
+"calibration.lookAway.cameraFailed" = "La caméra n’a pas pu démarrer. Autorisez l’accès à la caméra et réessayez. Aucune image n’a été enregistrée.";

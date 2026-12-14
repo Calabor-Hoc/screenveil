@@ -1,4 +1,4 @@
-/* ScreenVeil - Chinese Simplified Localizable Strings */
+/* DeskShade - Chinese Simplified Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "重新校准";
 "menu.analytics" = "统计";
 "menu.settings" = "设置";
-"menu.support" = "支持 ScreenVeil";
+"menu.support" = "支持 DeskShade";
 "menu.quit" = "退出";
 "menu.checkForUpdates" = "检查更新…";
 "menu.privacyLock" = "立即模糊屏幕";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "持续 30 分钟";
 "menu.endPresentation" = "结束演示模式";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "退出 ScreenVeil";
+"appmenu.quit" = "退出 DeskShade";
 "appmenu.closeWindow" = "关闭窗口";
 "appmenu.file" = "文件";
 "appmenu.edit" = "编辑";
@@ -179,11 +179,11 @@
 "settings.detection" = "检测";
 "settings.detection.help" = "在响应速度和电池之间取得平衡。快速响应检测迅速，省电模式节省电量。";
 "settings.launchAtLogin" = "登录时启动";
-"settings.launchAtLogin.help" = "登录时自动启动 ScreenVeil";
+"settings.launchAtLogin.help" = "登录时自动启动 DeskShade";
 "settings.autoUpdates" = "自动更新";
 "settings.autoUpdates.help" = "在后台检查新版本并提示安装";
 "settings.showInDock" = "在程序坞中显示";
-"settings.showInDock.help" = "在程序坞和 Cmd+Tab 中显示 ScreenVeil";
+"settings.showInDock.help" = "在程序坞和 Cmd+Tab 中显示 DeskShade";
 "settings.blurWhenAway" = "离开时模糊";
 "settings.blurWhenAway.help.camera" = "离开时应用完全模糊";
 "settings.blurWhenAway.help.airpods" = "离开时应用完全模糊。仅在使用摄像头检测时可用。";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "选择应用";
 "settings.blurAppSwitch.choose" = "选择";
 "settings.blurAppSwitch.chooseTitle" = "选择目标应用程序";
-"settings.blurAppSwitch.chooseMessage" = "屏幕持续模糊达到所选时间后，ScreenVeil 将切换到这个应用程序。";
+"settings.blurAppSwitch.chooseMessage" = "屏幕持续模糊达到所选时间后，DeskShade 将切换到这个应用程序。";
 "settings.viewOnGitHub" = "在 GitHub 上查看";
 "settings.joinDiscord" = "加入 Discord";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "欢迎使用 ScreenVeil";
+"onboarding.title" = "欢迎使用 DeskShade";
 "onboarding.subtitle" = "选择您希望如何追踪姿势";
 "onboarding.selectCamera" = "选择摄像头";
 "onboarding.pairedAirPods" = "已配对的 AirPods";
@@ -264,7 +264,7 @@
 "settings.mouthGesture.noImage" = "选择图片";
 "settings.mouthGesture.chooseImage" = "选择";
 "settings.mouthGesture.chooseImageTitle" = "选择假图片";
-"settings.mouthGesture.chooseImageMessage" = "选择一个图片文件。ScreenVeil 不会截屏。";
+"settings.mouthGesture.chooseImageMessage" = "选择一个图片文件。DeskShade 不会截屏。";
 "settings.mouthGesture.dismiss" = "撤掉图片";
 "settings.mouthGesture.dismiss.escape" = "按 Escape";
 "settings.mouthGesture.dismiss.escapeOrClick" = "按 Escape 或点击图片";
@@ -295,3 +295,24 @@
 "calibration.mouth.retry" = "重新开始";
 "calibration.mouth.done" = "完成";
 "calibration.mouth.cameraFailed" = "摄像头无法启动。请允许摄像头访问后重试。没有保存画面。";
+
+"settings.lookAway.calibrate" = "校准转头模糊";
+"settings.lookAway.recalibrate" = "重新校准转头模糊";
+"settings.lookAway.notCalibrated" = "尚未校准。在你记录正常活动范围之前，模糊使用大约 35° 的固定限度。";
+"settings.lookAway.calibrated" = "已校准。偏离正常朝向大约 %.0f° 后才会模糊。";
+"settings.lookAway.detail" = "记录你在外接显示器前工作时的头部活动。这个范围内的动作不会模糊。低头永远不会模糊。本机只保存汇总数字。";
+"calibration.lookAway.title" = "校准转头模糊";
+"calibration.lookAway.privacyNote" = "本机只保存汇总数字。摄像头画面不会保存、录制或上传。";
+"calibration.lookAway.detail" = "坐在外接显示器前。大约 12 秒内，按平时工作的方式看屏幕：中间、左右，以及稍微抬头。可以低头；低头不会让屏幕模糊。不要把头转到另一台电脑。";
+"calibration.lookAway.start" = "开始记录";
+"calibration.lookAway.recording" = "正在记录正常的头部活动…";
+"calibration.lookAway.samples" = "样本：%d";
+"calibration.lookAway.seconds" = "剩余 %d 秒";
+"calibration.lookAway.notEnough" = "近处人脸样本不够（%d / %d）。请坐近一些，正对外接屏幕后重试。没有保存画面。";
+"calibration.lookAway.tooStill" = "头部几乎没动（大约 %.0f°）。记录时请在屏幕范围内看看四周，然后重试。没有保存结果。";
+"calibration.lookAway.tooWide" = "这次记录包含一次很大的转头（大约 %.0f°）。请只记录看这块屏幕的正常活动，不要转到另一台电脑。没有保存结果。";
+"calibration.lookAway.successTitle" = "转头校准已保存";
+"calibration.lookAway.success" = "正常活动大约到 %.0f°。大约超过 %.0f° 才会模糊。低头不会模糊。只保存了这些统计结果。";
+"calibration.lookAway.retry" = "再试一次";
+"calibration.lookAway.done" = "完成";
+"calibration.lookAway.cameraFailed" = "摄像头无法启动。请允许摄像头访问后重试。没有保存画面。";

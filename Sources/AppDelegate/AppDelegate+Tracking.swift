@@ -180,6 +180,7 @@ extension AppDelegate {
             }
         }
         cameraDetector.applyMouthCalibration(mouthCalibration)
+        cameraDetector.applyLookAwayCalibration(lookAwayCalibration)
 
         // Configure AirPods detector
         airPodsDetector.onPostureReading = { [weak self] reading in

@@ -41,7 +41,7 @@ extension AppDelegate {
         privacyBlurForced = false
         updateBlur()
 
-        if privacyMode != .camera {
+        if privacyMode != .camera && !isLookAwayCalibrating {
             mouthCalibrationOwnsCamera = true
         }
 
@@ -85,7 +85,7 @@ extension AppDelegate {
         let ownsCamera = mouthCalibrationOwnsCamera
         mouthCalibrationOwnsCamera = false
 
-        if ownsCamera && privacyMode != .camera {
+        if ownsCamera && privacyMode != .camera && !isLookAwayCalibrating {
             cameraDetector.stop()
             return
         }

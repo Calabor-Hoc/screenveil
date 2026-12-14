@@ -1,4 +1,4 @@
-/* ScreenVeil - German Localizable Strings */
+/* DeskShade - German Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "Neu kalibrieren";
 "menu.analytics" = "Statistiken";
 "menu.settings" = "Einstellungen";
-"menu.support" = "ScreenVeil unterstützen";
+"menu.support" = "DeskShade unterstützen";
 "menu.quit" = "Beenden";
 "menu.checkForUpdates" = "Nach Updates suchen…";
 "menu.privacyLock" = "Bildschirm jetzt ausblenden";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "Für 30 Minuten";
 "menu.endPresentation" = "Präsentationsmodus beenden";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "ScreenVeil beenden";
+"appmenu.quit" = "DeskShade beenden";
 "appmenu.closeWindow" = "Fenster schließen";
 "appmenu.file" = "Ablage";
 "appmenu.edit" = "Bearbeiten";
@@ -179,11 +179,11 @@
 "settings.detection" = "Erkennung";
 "settings.detection.help" = "Balance zwischen Reaktionsfähigkeit und Akku. Reaktiv erkennt schnell, Leistung schont den Akku.";
 "settings.launchAtLogin" = "Beim Anmelden starten";
-"settings.launchAtLogin.help" = "ScreenVeil automatisch beim Anmelden starten";
+"settings.launchAtLogin.help" = "DeskShade automatisch beim Anmelden starten";
 "settings.autoUpdates" = "Automatische Updates";
 "settings.autoUpdates.help" = "Im Hintergrund nach neuen Versionen suchen und deren Installation anbieten";
 "settings.showInDock" = "Im Dock anzeigen";
-"settings.showInDock.help" = "ScreenVeil im Dock und bei Cmd+Tab anzeigen";
+"settings.showInDock.help" = "DeskShade im Dock und bei Cmd+Tab anzeigen";
 "settings.blurWhenAway" = "Bei Abwesenheit unscharf";
 "settings.blurWhenAway.help.camera" = "Volle Unschärfe anwenden, wenn Sie sich entfernen";
 "settings.blurWhenAway.help.airpods" = "Volle Unschärfe anwenden, wenn Sie sich entfernen. Nur verfügbar bei Kamera-Erkennung.";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "App auswählen";
 "settings.blurAppSwitch.choose" = "Auswählen";
 "settings.blurAppSwitch.chooseTitle" = "Zielanwendung auswählen";
-"settings.blurAppSwitch.chooseMessage" = "ScreenVeil wechselt nach der gewählten Unschärfezeit zu dieser Anwendung.";
+"settings.blurAppSwitch.chooseMessage" = "DeskShade wechselt nach der gewählten Unschärfezeit zu dieser Anwendung.";
 "settings.viewOnGitHub" = "Auf GitHub ansehen";
 "settings.joinDiscord" = "Discord beitreten";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "Willkommen bei ScreenVeil";
+"onboarding.title" = "Willkommen bei DeskShade";
 "onboarding.subtitle" = "Wählen Sie, wie Sie Ihre Haltung überwachen möchten";
 "onboarding.selectCamera" = "Kamera auswählen";
 "onboarding.pairedAirPods" = "Gekoppelte AirPods";
@@ -259,12 +259,12 @@
 "settings.mouthGesture.target" = "Programm";
 "settings.mouthGesture.noApp" = "App wählen";
 "settings.mouthGesture.chooseAppTitle" = "Programm wählen";
-"settings.mouthGesture.chooseAppMessage" = "ScreenVeil wechselt sofort zu dieser App, wenn Sie den Mund weit öffnen. Es gibt keinen Schwarzblenden-Übergang.";
+"settings.mouthGesture.chooseAppMessage" = "DeskShade wechselt sofort zu dieser App, wenn Sie den Mund weit öffnen. Es gibt keinen Schwarzblenden-Übergang.";
 "settings.mouthGesture.image" = "Bilddatei";
 "settings.mouthGesture.noImage" = "Bild wählen";
 "settings.mouthGesture.chooseImage" = "Wählen";
 "settings.mouthGesture.chooseImageTitle" = "Täuschungsbild wählen";
-"settings.mouthGesture.chooseImageMessage" = "Wählen Sie eine Bilddatei. ScreenVeil macht keinen Bildschirmfoto.";
+"settings.mouthGesture.chooseImageMessage" = "Wählen Sie eine Bilddatei. DeskShade macht keinen Bildschirmfoto.";
 "settings.mouthGesture.dismiss" = "Bild schließen";
 "settings.mouthGesture.dismiss.escape" = "Escape";
 "settings.mouthGesture.dismiss.escapeOrClick" = "Escape oder klicken";
@@ -295,3 +295,24 @@
 "calibration.mouth.retry" = "Neu beginnen";
 "calibration.mouth.done" = "Fertig";
 "calibration.mouth.cameraFailed" = "Die Kamera konnte nicht starten. Erlauben Sie den Kamerazugriff und versuchen Sie es erneut. Es wurden keine Bilder gespeichert.";
+
+"settings.lookAway.calibrate" = "Wegschauen kalibrieren";
+"settings.lookAway.recalibrate" = "Wegschauen erneut kalibrieren";
+"settings.lookAway.notCalibrated" = "Nicht kalibriert. Bis eine normale Spanne aufgezeichnet ist, gilt eine weitere feste Grenze von etwa 35°.";
+"settings.lookAway.calibrated" = "Kalibriert. Der Bildschirm wird nach etwa %.0f° von der normalen Blickrichtung unscharf.";
+"settings.lookAway.detail" = "Zeichnen Sie auf, wie sich der Kopf bei der Arbeit am externen Display bewegt. Bewegung in dieser Spanne blendet nicht aus. Nach unten schauen blendet nie aus. Gespeichert wird nur die Zusammenfassung.";
+"calibration.lookAway.title" = "Wegschauen kalibrieren";
+"calibration.lookAway.privacyNote" = "Auf diesem Mac werden nur Kennzahlen gespeichert. Kamerabilder werden nicht gespeichert, aufgezeichnet oder hochgeladen.";
+"calibration.lookAway.detail" = "Setzen Sie sich vor das externe Display. Schauen Sie etwa 12 Sekunden so umher, wie bei der Arbeit: Mitte, links, rechts und etwas nach oben. Nach unten schauen ist erlaubt und blendet nicht aus. Drehen Sie sich nicht zu einem anderen Computer.";
+"calibration.lookAway.start" = "Aufnahme starten";
+"calibration.lookAway.recording" = "Normale Kopfbewegung wird aufgezeichnet…";
+"calibration.lookAway.samples" = "Proben: %d";
+"calibration.lookAway.seconds" = "Noch %d Sekunden";
+"calibration.lookAway.notEnough" = "Zu wenige nahe Gesichtsproben (%d / %d). Setzen Sie sich näher, schauen Sie auf das externe Display und versuchen Sie es erneut. Es wurden keine Bilder gespeichert.";
+"calibration.lookAway.tooStill" = "Der Kopf hat sich kaum bewegt (etwa %.0f°). Schauen Sie während der Aufnahme über den Bildschirm und versuchen Sie es erneut. Nichts wurde gespeichert.";
+"calibration.lookAway.tooWide" = "Diese Aufnahme enthält eine große Drehung (etwa %.0f°). Zeichnen Sie nur das normale Betrachten dieses Displays auf, keine Drehung zu einem anderen Computer. Nichts wurde gespeichert.";
+"calibration.lookAway.successTitle" = "Wegschau-Kalibrierung gespeichert";
+"calibration.lookAway.success" = "Normale Bewegung erreichte etwa %.0f°. Der Bildschirm wird nach etwa %.0f° unscharf. Nach unten schauen blendet nicht aus. Nur diese Statistiken wurden gespeichert.";
+"calibration.lookAway.retry" = "Erneut versuchen";
+"calibration.lookAway.done" = "Fertig";
+"calibration.lookAway.cameraFailed" = "Die Kamera konnte nicht starten. Erlauben Sie den Kamerazugriff und versuchen Sie es erneut. Es wurden keine Bilder gespeichert.";

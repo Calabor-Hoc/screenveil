@@ -35,7 +35,9 @@ ScreenVeil 使用 Apple 系统框架和 MIT 许可的开源组件。可选自动
 
 ## 删除数据
 
-删除 ScreenVeil 应用不会自动删除 macOS 保存的应用偏好设置。若要一并清除，可删除 Bundle ID `com.jzymessi.screenveil` 对应的用户偏好设置。
+这个构建的名称是 DeskShade，Bundle ID 是 `com.calaborhoc.deskshade`。它和原来的 ScreenVeil（`com.jzymessi.screenveil`）分开保存偏好设置，互不覆盖。删除 DeskShade 不会自动删除这些偏好设置。若要一并清除，可删除 Bundle ID `com.calaborhoc.deskshade` 对应的用户偏好设置。
+
+转头模糊校准只保存汇总数字：样本数量、正对屏幕时的角度、正常活动范围、触发阈值、近处脸宽和校准时间。不保存逐次姿态或画面。
 
 ## 联系
 

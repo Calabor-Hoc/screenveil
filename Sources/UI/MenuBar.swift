@@ -43,6 +43,7 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
 
         if let button = statusItem.button {
             button.image = MenuBarIcon.good.image
+            button.title = AppIdentity.menuBarTitle
         }
 
         statusItem.menu = makeMenu()
@@ -193,15 +194,9 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
         guard isSetUp else { return }
         cameraIsBlurred = mode == .camera && isBlurred
 
-        // macOS shows its own green camera-use indicator while capture is
-        // active. Label ScreenVeil explicitly so the two menu bar items cannot be
-        // mistaken for each other, especially while the desktop is blurred.
-        switch mode {
-        case .camera, .locked, .presentation:
-            statusItem?.button?.title = " ScreenVeil"
-        case .airPods, .off:
-            statusItem?.button?.title = ""
-        }
+        // Keep the name visible in every mode so this build is not mistaken
+        // for the original ScreenVeil eye icon sitting beside it.
+        statusItem?.button?.title = AppIdentity.menuBarTitle
 
         privacyLockMenuItem.title = mode == .locked ? L("menu.privacyUnlock") : L("menu.privacyLock")
         privacyLockMenuItem.image = NSImage(

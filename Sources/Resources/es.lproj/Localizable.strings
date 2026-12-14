@@ -1,4 +1,4 @@
-/* ScreenVeil - Spanish Localizable Strings */
+/* DeskShade - Spanish Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "Recalibrar";
 "menu.analytics" = "Estadísticas";
 "menu.settings" = "Ajustes";
-"menu.support" = "Apoyar ScreenVeil";
+"menu.support" = "Apoyar DeskShade";
 "menu.quit" = "Salir";
 "menu.checkForUpdates" = "Buscar actualizaciones…";
 "menu.privacyLock" = "Ocultar pantalla ahora";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "Durante 30 minutos";
 "menu.endPresentation" = "Finalizar modo presentación";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "Salir de ScreenVeil";
+"appmenu.quit" = "Salir de DeskShade";
 "appmenu.closeWindow" = "Cerrar ventana";
 "appmenu.file" = "Archivo";
 "appmenu.edit" = "Edición";
@@ -179,11 +179,11 @@
 "settings.detection" = "Detección";
 "settings.detection.help" = "Equilibrio entre capacidad de respuesta y duración de la batería. Reactiva detecta rápido, Rendimienta ahorra batería.";
 "settings.launchAtLogin" = "Iniciar al arrancar";
-"settings.launchAtLogin.help" = "Iniciar ScreenVeil automáticamente al iniciar sesión";
+"settings.launchAtLogin.help" = "Iniciar DeskShade automáticamente al iniciar sesión";
 "settings.autoUpdates" = "Actualizaciones automáticas";
 "settings.autoUpdates.help" = "Buscar nuevas versiones en segundo plano y ofrecer instalarlas";
 "settings.showInDock" = "Mostrar en el dock";
-"settings.showInDock.help" = "Mantener ScreenVeil en el Dock y Cmd+Tab";
+"settings.showInDock.help" = "Mantener DeskShade en el Dock y Cmd+Tab";
 "settings.blurWhenAway" = "Desenfocar al ausentarse";
 "settings.blurWhenAway.help.camera" = "Aplicar desenfoque completo cuando te ausentes";
 "settings.blurWhenAway.help.airpods" = "Aplicar desenfoque completo cuando te ausentes. Solo disponible cuando se usa la cámara para la detección.";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "Elegir aplicación";
 "settings.blurAppSwitch.choose" = "Elegir";
 "settings.blurAppSwitch.chooseTitle" = "Elegir aplicación de destino";
-"settings.blurAppSwitch.chooseMessage" = "ScreenVeil cambiará a esta aplicación cuando la pantalla permanezca desenfocada el tiempo seleccionado.";
+"settings.blurAppSwitch.chooseMessage" = "DeskShade cambiará a esta aplicación cuando la pantalla permanezca desenfocada el tiempo seleccionado.";
 "settings.viewOnGitHub" = "Ver en GitHub";
 "settings.joinDiscord" = "Únete a Discord";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "Bienvenido a ScreenVeil";
+"onboarding.title" = "Bienvenido a DeskShade";
 "onboarding.subtitle" = "Elige cómo quieres monitorear tu postura";
 "onboarding.selectCamera" = "Seleccionar cámara";
 "onboarding.pairedAirPods" = "AirPods vinculados";
@@ -259,12 +259,12 @@
 "settings.mouthGesture.target" = "Aplicación";
 "settings.mouthGesture.noApp" = "Elegir una app";
 "settings.mouthGesture.chooseAppTitle" = "Elegir aplicación";
-"settings.mouthGesture.chooseAppMessage" = "ScreenVeil cambia a esta aplicación de inmediato cuando abre mucho la boca. No hay una transición a negro.";
+"settings.mouthGesture.chooseAppMessage" = "DeskShade cambia a esta aplicación de inmediato cuando abre mucho la boca. No hay una transición a negro.";
 "settings.mouthGesture.image" = "Archivo de imagen";
 "settings.mouthGesture.noImage" = "Elegir una imagen";
 "settings.mouthGesture.chooseImage" = "Elegir";
 "settings.mouthGesture.chooseImageTitle" = "Elegir imagen falsa";
-"settings.mouthGesture.chooseImageMessage" = "Elija un archivo de imagen. ScreenVeil no hace una captura de pantalla.";
+"settings.mouthGesture.chooseImageMessage" = "Elija un archivo de imagen. DeskShade no hace una captura de pantalla.";
 "settings.mouthGesture.dismiss" = "Quitar imagen";
 "settings.mouthGesture.dismiss.escape" = "Escape";
 "settings.mouthGesture.dismiss.escapeOrClick" = "Escape o clic";
@@ -295,3 +295,24 @@
 "calibration.mouth.retry" = "Empezar de nuevo";
 "calibration.mouth.done" = "Hecho";
 "calibration.mouth.cameraFailed" = "La cámara no pudo iniciarse. Permita el acceso a la cámara e inténtelo de nuevo. No se guardaron fotogramas.";
+
+"settings.lookAway.calibrate" = "Calibrar el desenfoque al apartar la vista";
+"settings.lookAway.recalibrate" = "Calibrar de nuevo";
+"settings.lookAway.notCalibrated" = "Sin calibrar. Hasta que grabes un rango normal, el desenfoque usa un límite fijo de unos 35°.";
+"settings.lookAway.calibrated" = "Calibrado. La pantalla se desenfoca tras unos %.0f° desde tu vista normal.";
+"settings.lookAway.detail" = "Graba cómo se mueve la cabeza mientras trabajas en la pantalla externa. El movimiento dentro de ese rango no desenfoca. Mirar hacia abajo nunca desenfoca. Solo se guarda el resumen en este Mac.";
+"calibration.lookAway.title" = "Calibrar el desenfoque al apartar la vista";
+"calibration.lookAway.privacyNote" = "En este Mac solo se guardan cifras resumidas. Los fotogramas no se guardan, graban ni suben.";
+"calibration.lookAway.detail" = "Siéntate frente a la pantalla externa. Durante unos 12 segundos, mira por la pantalla como cuando trabajas: centro, izquierda, derecha y un poco hacia arriba. Puedes mirar hacia abajo; eso no desenfoca. No gires hacia otro ordenador.";
+"calibration.lookAway.start" = "Empezar a grabar";
+"calibration.lookAway.recording" = "Grabando el movimiento normal de la cabeza…";
+"calibration.lookAway.samples" = "Muestras: %d";
+"calibration.lookAway.seconds" = "Quedan %d segundos";
+"calibration.lookAway.notEnough" = "No hay suficientes muestras de una cara cercana (%d / %d). Siéntate más cerca, mira la pantalla externa e inténtalo de nuevo. No se guardaron fotogramas.";
+"calibration.lookAway.tooStill" = "La cabeza apenas se movió (unos %.0f°). Mira alrededor de la pantalla mientras grabas e inténtalo de nuevo. No se guardó nada.";
+"calibration.lookAway.tooWide" = "Esta grabación incluye un giro grande (unos %.0f°). Graba solo la visión normal de esta pantalla, no un giro hacia otro ordenador. No se guardó nada.";
+"calibration.lookAway.successTitle" = "Calibración guardada";
+"calibration.lookAway.success" = "El movimiento normal llegó a unos %.0f°. La pantalla se desenfoca tras unos %.0f°. Mirar hacia abajo no desenfoca. Solo se guardaron estas estadísticas.";
+"calibration.lookAway.retry" = "Reintentar";
+"calibration.lookAway.done" = "Hecho";
+"calibration.lookAway.cameraFailed" = "La cámara no pudo iniciarse. Permite el acceso a la cámara e inténtalo de nuevo. No se guardaron fotogramas.";

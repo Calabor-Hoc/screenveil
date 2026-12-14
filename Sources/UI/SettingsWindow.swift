@@ -27,6 +27,7 @@ struct SettingsView: View {
     @State private var decoyImageDisplayName: String
     @State private var decoyDismissMethod: DecoyDismissMethod
     @State private var mouthCalibrationSummary: String
+    @State private var lookAwayCalibrationSummary: String
 
     init(appDelegate: AppDelegate) {
         self.appDelegate = appDelegate
@@ -52,6 +53,7 @@ struct SettingsView: View {
         _decoyImageDisplayName = State(initialValue: appDelegate.decoyImageDisplayName ?? L("settings.mouthGesture.noImage"))
         _decoyDismissMethod = State(initialValue: appDelegate.decoyDismissMethod)
         _mouthCalibrationSummary = State(initialValue: appDelegate.mouthCalibrationStatusText)
+        _lookAwayCalibrationSummary = State(initialValue: appDelegate.lookAwayCalibrationStatusText)
     }
 
     var body: some View {
@@ -72,6 +74,9 @@ struct SettingsView: View {
         .onReceive(NotificationCenter.default.publisher(for: .mouthCalibrationDidSave)) { _ in
             mouthCalibrationSummary = appDelegate.mouthCalibrationStatusText
         }
+        .onReceive(NotificationCenter.default.publisher(for: .lookAwayCalibrationDidSave)) { _ in
+            lookAwayCalibrationSummary = appDelegate.lookAwayCalibrationStatusText
+        }
     }
 
     private var header: some View {
@@ -81,7 +86,7 @@ struct SettingsView: View {
                     .resizable()
                     .frame(width: 28, height: 28)
             }
-            Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "ScreenVeil")
+            Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? AppIdentity.name)
                 .font(.system(size: 15, weight: .semibold))
             Spacer()
             if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
@@ -129,6 +134,18 @@ struct SettingsView: View {
                 }
             }
             Text(L("settings.privacyProtection.detail"))
+                .font(.system(size: 10))
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(lookAwayCalibrationSummary)
+                .font(.system(size: 11))
+                .fixedSize(horizontal: false, vertical: true)
+            Button(appDelegate.lookAwayCalibration == nil
+                ? L("settings.lookAway.calibrate")
+                : L("settings.lookAway.recalibrate")) {
+                appDelegate.beginLookAwayCalibrationUI()
+            }
+            Text(L("settings.lookAway.detail"))
                 .font(.system(size: 10))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

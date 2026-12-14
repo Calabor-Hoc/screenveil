@@ -129,9 +129,12 @@ class CameraPostureDetector: NSObject, PostureDetector {
     // automatic baseline, so it does not require posture calibration.
     private var privacyEvaluator = CameraPrivacyEvaluator()
     private var mouthEvaluator = MouthGestureEvaluator()
+    private var mouthCalibrationStore: MouthCalibrationResult?
+    private var lookAwayCalibrationStore: LookAwayCalibrationResult?
     private let mouthFlagLock = NSLock()
     private var mouthGesturesEnabled = true
     private var collectingMouthSamples = false
+    private var collectingLookAwaySamples = false
     private(set) var isPrivacyDetectionEnabled = false
     private var lastPrivacyBlurState: Bool?
     var onPrivacyStateChange: ((Bool) -> Void)?
@@ -139,6 +142,8 @@ class CameraPostureDetector: NSObject, PostureDetector {
     var onMouthGesture: (() -> Void)?
     /// Live calibration samples: openness and the near face width. No image data.
     var onMouthCalibrationSample: ((Double, CGFloat) -> Void)?
+    /// Yaw, pitch, and near-face width while look-away calibration is recording.
+    var onLookAwayCalibrationSample: ((Double, Double, CGFloat) -> Void)?
 
     // Frame throttling
     private var lastFrameTime: Date = .distantPast
@@ -258,10 +263,10 @@ class CameraPostureDetector: NSObject, PostureDetector {
         isMonitoring = false
         isPrivacyDetectionEnabled = false
         setMouthSampleCollectionEnabled(false)
+        setLookAwaySampleCollectionEnabled(false)
         setMouthGesturesEnabled(true)
         captureQueue.async { [weak self] in
-            self?.privacyEvaluator.reset()
-            self?.lastPrivacyBlurState = nil
+            self?.resetPrivacyKeepingCalibration()
         }
         consecutiveNoDetectionFrames = 0
         isAway = false
@@ -270,8 +275,7 @@ class CameraPostureDetector: NSObject, PostureDetector {
     func enablePrivacyDetection() {
         isPrivacyDetectionEnabled = true
         captureQueue.async { [weak self] in
-            self?.privacyEvaluator.reset()
-            self?.lastPrivacyBlurState = nil
+            self?.resetPrivacyKeepingCalibration()
         }
         refreshCaptureFrameRate()
     }
@@ -289,8 +293,7 @@ class CameraPostureDetector: NSObject, PostureDetector {
     func disablePrivacyDetection() {
         isPrivacyDetectionEnabled = false
         captureQueue.async { [weak self] in
-            self?.privacyEvaluator.reset()
-            self?.lastPrivacyBlurState = nil
+            self?.resetPrivacyKeepingCalibration()
         }
     }
 
@@ -299,12 +302,37 @@ class CameraPostureDetector: NSObject, PostureDetector {
     func applyMouthCalibration(_ calibration: MouthCalibrationResult?) {
         captureQueue.async { [weak self] in
             guard let self else { return }
+            self.mouthCalibrationStore = calibration
             self.mouthEvaluator.calibration = calibration
             self.mouthEvaluator.rearm()
-            self.privacyEvaluator.setCalibratedOwnerFaceWidth(
-                calibration.map { CGFloat($0.nearFaceWidth) }
-            )
+            self.installOwnerFaceWidth()
         }
+    }
+
+    func applyLookAwayCalibration(_ calibration: LookAwayCalibrationResult?) {
+        captureQueue.async { [weak self] in
+            guard let self else { return }
+            self.lookAwayCalibrationStore = calibration
+            self.privacyEvaluator.applyLookAwayCalibration(calibration)
+            self.installOwnerFaceWidth()
+        }
+    }
+
+    private func resetPrivacyKeepingCalibration() {
+        privacyEvaluator.reset()
+        lastPrivacyBlurState = nil
+        if let lookAwayCalibrationStore {
+            privacyEvaluator.applyLookAwayCalibration(lookAwayCalibrationStore)
+        }
+        installOwnerFaceWidth()
+    }
+
+    private func installOwnerFaceWidth() {
+        let widths = [
+            mouthCalibrationStore?.nearFaceWidth,
+            lookAwayCalibrationStore?.nearFaceWidth
+        ].compactMap { $0 }
+        privacyEvaluator.setCalibratedOwnerFaceWidth(widths.max().map { CGFloat($0) })
     }
 
     /// Calibration poses must not fire the gesture. The flag is read on the capture queue.
@@ -326,6 +354,12 @@ class CameraPostureDetector: NSObject, PostureDetector {
         mouthFlagLock.unlock()
     }
 
+    func setLookAwaySampleCollectionEnabled(_ enabled: Bool) {
+        mouthFlagLock.lock()
+        collectingLookAwaySamples = enabled
+        mouthFlagLock.unlock()
+    }
+
     private func mouthGesturesAreEnabled() -> Bool {
         mouthFlagLock.lock()
         defer { mouthFlagLock.unlock() }
@@ -336,6 +370,12 @@ class CameraPostureDetector: NSObject, PostureDetector {
         mouthFlagLock.lock()
         defer { mouthFlagLock.unlock() }
         return collectingMouthSamples
+    }
+
+    private func lookAwaySamplesAreBeingCollected() -> Bool {
+        mouthFlagLock.lock()
+        defer { mouthFlagLock.unlock() }
+        return collectingLookAwaySamples
     }
 
     func currentPrivacyShouldBlur(completion: @escaping (Bool) -> Void) {
@@ -670,12 +710,22 @@ class CameraPostureDetector: NSObject, PostureDetector {
                   let width = result.ownerFaceWidth else { return nil }
             return (openness, width)
         }()
-        guard blurChanged || triggeredMouth || sample != nil else { return }
+        let poseSample: (Double, Double, CGFloat)? = {
+            guard lookAwaySamplesAreBeingCollected(),
+                  let yaw = result.ownerYaw,
+                  let pitch = result.ownerPitch,
+                  let width = result.ownerFaceWidth else { return nil }
+            return (yaw, pitch, width)
+        }()
+        guard blurChanged || triggeredMouth || sample != nil || poseSample != nil else { return }
 
         DispatchQueue.main.async { [weak self] in
             guard let self, self.isPrivacyDetectionEnabled else { return }
             if let sample {
                 self.onMouthCalibrationSample?(sample.0, sample.1)
+            }
+            if let poseSample {
+                self.onLookAwayCalibrationSample?(poseSample.0, poseSample.1, poseSample.2)
             }
             if triggeredMouth, self.onMouthCalibrationSample == nil {
                 self.onMouthGesture?()

@@ -61,6 +61,8 @@ struct CameraPrivacyEvaluation: Equatable {
     let mouthOpenness: Double?
     /// Width of the near face, as a fraction of the frame. Nil when nobody is close enough.
     let ownerFaceWidth: CGFloat?
+    let ownerYaw: Double?
+    let ownerPitch: Double?
 }
 
 /// Distance and pose gates for the person sitting at an external display.
@@ -77,10 +79,17 @@ struct CameraPrivacyConfiguration: Equatable {
     var ownerFaceWidthRatio: CGFloat = 0.70
     /// Median face width recorded while the user calibrated at the display.
     var calibratedOwnerFaceWidth: CGFloat?
-    var yawEnterThreshold = 0.35       // ~20 degrees
-    var yawExitThreshold = 0.28        // ~16 degrees
-    var pitchUpEnterThreshold = 0.28   // ~16 degrees, looking up only
-    var pitchUpExitThreshold = 0.22    // ~13 degrees
+    /// About 35°. A fixed 20° gate blurred ordinary glances across a large display.
+    static let defaultYawEnter = 0.62
+    static let defaultYawExit = 0.48
+    /// About 29°. Looking down is never compared with this value.
+    static let defaultPitchUpEnter = 0.50
+    static let defaultPitchUpExit = 0.38
+
+    var yawEnterThreshold = CameraPrivacyConfiguration.defaultYawEnter
+    var yawExitThreshold = CameraPrivacyConfiguration.defaultYawExit
+    var pitchUpEnterThreshold = CameraPrivacyConfiguration.defaultPitchUpEnter
+    var pitchUpExitThreshold = CameraPrivacyConfiguration.defaultPitchUpExit
     /// A turn has to hold briefly so one noisy angle does not hide the screen.
     var unsafeDelay: TimeInterval = 0.25
     /// Facing the display again clears the blur quickly.
@@ -120,6 +129,28 @@ struct CameraPrivacyEvaluator {
 
     mutating func setCalibratedOwnerFaceWidth(_ width: CGFloat?) {
         configuration.calibratedOwnerFaceWidth = width
+    }
+
+    /// Installs the user's recorded working range. Nil restores the looser defaults
+    /// and leaves the automatic three-frame baseline in charge.
+    mutating func applyLookAwayCalibration(_ result: LookAwayCalibrationResult?) {
+        guard let result else {
+            configuration.yawEnterThreshold = CameraPrivacyConfiguration.defaultYawEnter
+            configuration.yawExitThreshold = CameraPrivacyConfiguration.defaultYawExit
+            configuration.pitchUpEnterThreshold = CameraPrivacyConfiguration.defaultPitchUpEnter
+            configuration.pitchUpExitThreshold = CameraPrivacyConfiguration.defaultPitchUpExit
+            return
+        }
+        configuration.yawEnterThreshold = result.yawEnter
+        configuration.yawExitThreshold = result.yawExit
+        configuration.pitchUpEnterThreshold = result.pitchUpEnter
+        configuration.pitchUpExitThreshold = result.pitchUpExit
+        baseline = CameraPrivacyFace(
+            boundingBox: CGRect(x: 0, y: 0, width: CGFloat(max(result.nearFaceWidth, 0.01)), height: 0.3),
+            yaw: result.neutralYaw,
+            pitch: result.neutralPitch
+        )
+        baselineSamples.removeAll()
     }
 
     mutating func reset() {
@@ -210,7 +241,9 @@ struct CameraPrivacyEvaluator {
             shouldBlur: shouldBlur,
             baselineReady: baselineReady,
             mouthOpenness: owner?.mouthOpenness,
-            ownerFaceWidth: owner.map(\.boundingBox.width)
+            ownerFaceWidth: owner.map(\.boundingBox.width),
+            ownerYaw: owner?.yaw,
+            ownerPitch: owner?.pitch
         )
     }
 
