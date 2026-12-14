@@ -81,6 +81,17 @@ final class DisplayMonitor {
         return "displays:\(displays.joined(separator: "+"))"
     }
 
+    /// Face recognition is for an external display. A laptop panel alone does
+    /// not start it. A desktop Mac has no built-in panel, so a connected
+    /// display counts as external.
+    static func shouldRunCameraFaceRecognition(isLaptopOnly: Bool) -> Bool {
+        !isLaptopOnly
+    }
+
+    static func hasExternalDisplay() -> Bool {
+        shouldRunCameraFaceRecognition(isLaptopOnly: isLaptopOnlyConfiguration())
+    }
+
     /// Checks if running on laptop display only (no external monitors)
     static func isLaptopOnlyConfiguration() -> Bool {
         let screens = NSScreen.screens

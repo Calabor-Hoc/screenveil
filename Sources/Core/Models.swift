@@ -43,23 +43,57 @@ func applyMacOSIconMask(to image: NSImage) -> NSImage {
 
 // MARK: - Menu Bar Icons
 
+enum AppIdentity {
+    /// Shown in the menu bar, Settings, and the app bundle. Distinct from ScreenVeil
+    /// so both apps can be installed and told apart.
+    static let name = "DeskShade"
+    static let menuBarTitle = " DeskShade"
+    static let bundleIdentifier = "com.calaborhoc.deskshade"
+}
+
 enum MenuBarIcon: CaseIterable {
     case good, bad, away, paused, calibrating
 
-    /// Privacy state glyphs, rendered by macOS as menu bar templates.
-    private var symbol: String {
+    /// How far the roller shade is pulled down over the screen glyph, from 0 to 1.
+    /// The shape is a display with a shade, not an eye, so it is not ScreenVeil's icon.
+    private var shadeCoverage: CGFloat {
         switch self {
-        case .good: return "eye"
-        case .bad, .away: return "eye.slash.fill"
-        case .paused: return "pause.circle"
-        case .calibrating: return "scope"
+        case .good: return 0.16
+        case .paused: return 0.42
+        case .calibrating: return 0.28
+        case .bad, .away: return 1
         }
     }
 
-    /// The status text is applied as the button's accessibility label.
+    /// Menu-bar template: a wide screen with a roller bar, shade position showing state.
     var image: NSImage? {
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-        image?.isTemplate = true
+        let size = NSSize(width: 18, height: 18)
+        let coverage = shadeCoverage
+        let image = NSImage(size: size, flipped: false) { rect in
+            NSColor.black.set()
+            let roller = NSBezierPath(roundedRect: NSRect(x: 1, y: 14.2, width: 16, height: 2.2), xRadius: 1, yRadius: 1)
+            roller.fill()
+            let screen = NSBezierPath(roundedRect: NSRect(x: 2, y: 1.6, width: 14, height: 12.2), xRadius: 1.6, yRadius: 1.6)
+            screen.lineWidth = 1.35
+            screen.stroke()
+            let innerHeight = 10.4 * coverage
+            if innerHeight > 0.4 {
+                let shade = NSBezierPath(
+                    rect: NSRect(x: 3.1, y: 2.6 + (10.4 - innerHeight), width: 11.8, height: innerHeight)
+                )
+                shade.fill()
+            }
+            if coverage < 1 {
+                let pull = NSBezierPath()
+                pull.move(to: NSPoint(x: 9, y: 14.2))
+                pull.line(to: NSPoint(x: 9, y: 2.6 + (10.4 - innerHeight)))
+                pull.lineWidth = 1
+                pull.stroke()
+            }
+            _ = rect
+            return true
+        }
+        image.isTemplate = true
         return image
     }
 }

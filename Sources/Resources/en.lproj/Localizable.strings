@@ -1,4 +1,4 @@
-/* ScreenVeil - English (Base) Localizable Strings */
+/* DeskShade - English (Base) Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "Recalibrate";
 "menu.analytics" = "Analytics";
 "menu.settings" = "Settings";
-"menu.support" = "Support ScreenVeil";
+"menu.support" = "Support DeskShade";
 "menu.quit" = "Quit";
 "menu.checkForUpdates" = "Check for Updates…";
 "menu.privacyLock" = "Hide Screen Now";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "For 30 Minutes";
 "menu.endPresentation" = "End Presentation Mode";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "Quit ScreenVeil";
+"appmenu.quit" = "Quit DeskShade";
 "appmenu.closeWindow" = "Close Window";
 "appmenu.file" = "File";
 "appmenu.edit" = "Edit";
@@ -136,7 +136,7 @@
 "settings.title" = "Settings";
 "settings.privacyProtection" = "Privacy protection";
 "settings.privacyProtection.help" = "Choose the camera used when camera protection is active.";
-"settings.privacyProtection.detail" = "AirPods are used automatically when available. Stopping camera protection fully stops camera capture.";
+"settings.privacyProtection.detail" = "Face recognition runs only while an external display is connected. Turning away or looking up blurs the screen; looking down does not. A distant face is ignored. Stopping camera protection fully stops the camera. AirPods are used automatically when available.";
 "settings.tracking" = "Tracking";
 "settings.tracking.help" = "Manual uses one source. Automatic switches between Camera and AirPods based on availability, using your preferred source when possible.";
 "settings.noCameras" = "No cameras";
@@ -179,11 +179,11 @@
 "settings.detection" = "Detection";
 "settings.detection.help" = "Balance responsiveness vs battery. Responsive detects quickly, Performance saves battery.";
 "settings.launchAtLogin" = "Launch at login";
-"settings.launchAtLogin.help" = "Automatically start ScreenVeil when you log in";
+"settings.launchAtLogin.help" = "Automatically start DeskShade when you log in";
 "settings.autoUpdates" = "Automatic updates";
 "settings.autoUpdates.help" = "Check for new versions in the background and offer to install them";
 "settings.showInDock" = "Show in dock";
-"settings.showInDock.help" = "Keep ScreenVeil in Dock and Cmd+Tab";
+"settings.showInDock.help" = "Keep DeskShade in Dock and Cmd+Tab";
 "settings.blurWhenAway" = "Blur when away";
 "settings.blurWhenAway.help.camera" = "Apply full blur when you step away";
 "settings.blurWhenAway.help.airpods" = "Apply full blur when you step away. Only available when using camera for detection.";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "Choose an app";
 "settings.blurAppSwitch.choose" = "Choose";
 "settings.blurAppSwitch.chooseTitle" = "Choose Target Application";
-"settings.blurAppSwitch.chooseMessage" = "ScreenVeil will switch to this application after the screen stays blurred for the selected time.";
+"settings.blurAppSwitch.chooseMessage" = "DeskShade will switch to this application after the screen stays blurred for the selected time.";
 "settings.viewOnGitHub" = "View on GitHub";
 "settings.joinDiscord" = "Join Discord";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "Welcome to ScreenVeil";
+"onboarding.title" = "Welcome to DeskShade";
 "onboarding.subtitle" = "Choose how you want to track your posture";
 "onboarding.selectCamera" = "Select Camera";
 "onboarding.pairedAirPods" = "Paired AirPods";
@@ -247,3 +247,72 @@
 // MARK: - Common
 
 "common.cancel" = "Cancel";
+
+"status.cameraNeedsExternalDisplay" = "Status: Waiting for an external display";
+"menu.dismissDecoy" = "Dismiss Decoy Image";
+"settings.mouthGesture" = "Wide-open mouth";
+"settings.mouthGesture.help" = "Calibrate a deliberate wide-open mouth, then choose what happens immediately. Frames stay on this Mac and are not saved.";
+"settings.mouthGesture.detail" = "Only an external display runs this. Step 1 records normal expressions, including looking around the screen and up or down. Step 2 records a wide-open mouth. If the two cannot be separated, calibrate again. Nothing but the statistics is saved.";
+"settings.mouthGesture.action" = "Action";
+"settings.mouthGesture.action.switchApp" = "Switch to an app";
+"settings.mouthGesture.action.decoyImage" = "Show a decoy image";
+"settings.mouthGesture.target" = "Application";
+"settings.mouthGesture.noApp" = "Choose an app";
+"settings.mouthGesture.chooseAppTitle" = "Choose Application";
+"settings.mouthGesture.chooseAppMessage" = "DeskShade switches to this application immediately when you open your mouth wide. There is no black-screen transition.";
+"settings.mouthGesture.image" = "Image file";
+"settings.mouthGesture.noImage" = "Choose an image";
+"settings.mouthGesture.chooseImage" = "Choose";
+"settings.mouthGesture.chooseImageTitle" = "Choose Decoy Image";
+"settings.mouthGesture.chooseImageMessage" = "Choose an image file. DeskShade does not take a screenshot.";
+"settings.mouthGesture.dismiss" = "Dismiss image";
+"settings.mouthGesture.dismiss.escape" = "Escape";
+"settings.mouthGesture.dismiss.escapeOrClick" = "Escape or click";
+"settings.mouthGesture.dismissHelp" = "Escape always removes the image, and the menu command Dismiss Decoy Image does too. The image does not cover the menu bar. Click also removes it when that option is selected. The default is Escape or click.";
+"settings.mouthGesture.calibrate" = "Calibrate wide-open mouth";
+"settings.mouthGesture.recalibrate" = "Calibrate again";
+"settings.mouthGesture.notCalibrated" = "Not calibrated. The gesture does nothing until calibration succeeds.";
+"settings.mouthGesture.calibrated" = "Calibrated. Trigger threshold %.2f.";
+"settings.mouthGesture.externalDisplayRequired" = "Connect an external display first. Face recognition does not run on the built-in display alone.";
+"calibration.mouth.title" = "Calibrate Wide-Open Mouth";
+"calibration.mouth.privacyNote" = "Only summary numbers are saved on this Mac. Camera frames are not saved, recorded, or uploaded.";
+"calibration.mouth.step1.title" = "Step 1 — Normal expression";
+"calibration.mouth.step1.detail" = "Sit at the external display. For about 10 seconds, behave normally: look at the screen, look up, look down, and move your gaze around the screen. Breathe and move your lips as you usually do. Do not hold a wide-open mouth.";
+"calibration.mouth.step1.start" = "Start recording";
+"calibration.mouth.step1.recording" = "Recording a normal expression…";
+"calibration.mouth.step2.title" = "Step 2 — Wide-open mouth";
+"calibration.mouth.step2.detail" = "Open your mouth wide and hold it. This should be clearly larger than normal breathing or lip movement.";
+"calibration.mouth.step2.start" = "Record wide-open mouth";
+"calibration.mouth.step2.recording" = "Recording a wide-open mouth…";
+"calibration.mouth.samples" = "Samples: %d";
+"calibration.mouth.seconds" = "%d seconds left";
+"calibration.mouth.notEnoughFace" = "Not enough near-face samples (%d / %d). Sit closer, face the external display, and try again. No frames were saved.";
+"calibration.mouth.notEnoughOpen" = "Not enough wide-open samples (%d / %d). Hold the pose and try this step again. No frames were saved.";
+"calibration.mouth.overlapTitle" = "These two sets overlap";
+"calibration.mouth.overlap" = "Normal expressions reached %.2f and the wide-open pose started at %.2f. They are not separable, so no threshold was saved. Calibrate again and open wider in step 2.";
+"calibration.mouth.successTitle" = "Calibration saved";
+"calibration.mouth.success" = "Normal high %.2f, wide-open low %.2f, trigger threshold %.2f. Only these statistics were saved.";
+"calibration.mouth.retry" = "Start over";
+"calibration.mouth.done" = "Done";
+"calibration.mouth.cameraFailed" = "The camera could not start. Grant camera access and try again. No frames were saved.";
+
+"settings.lookAway.calibrate" = "Calibrate look-away blur";
+"settings.lookAway.recalibrate" = "Calibrate look-away again";
+"settings.lookAway.notCalibrated" = "Not calibrated. Until you record a normal range, blur uses a wider fixed limit of about 35°.";
+"settings.lookAway.calibrated" = "Calibrated. The screen blurs after about %.0f° from your normal view.";
+"settings.lookAway.detail" = "Record how your head moves while you work at the external display. Motion inside that range does not blur. Looking down never blurs. Only the summary is saved on this Mac.";
+"calibration.lookAway.title" = "Calibrate Look-Away Blur";
+"calibration.lookAway.privacyNote" = "Only summary numbers are saved on this Mac. Camera frames are not saved, recorded, or uploaded.";
+"calibration.lookAway.detail" = "Sit at the external display. For about 12 seconds, look around the screen the way you do while working: center, left, right, and a little up. You can look down; looking down will not blur the screen. Do not turn away to another computer.";
+"calibration.lookAway.start" = "Start recording";
+"calibration.lookAway.recording" = "Recording normal head movement…";
+"calibration.lookAway.samples" = "Samples: %d";
+"calibration.lookAway.seconds" = "%d seconds left";
+"calibration.lookAway.notEnough" = "Not enough near-face samples (%d / %d). Sit closer, face the external display, and try again. No frames were saved.";
+"calibration.lookAway.tooStill" = "Your head barely moved (about %.0f°). Look around the screen while you record, then try again. Nothing was saved.";
+"calibration.lookAway.tooWide" = "This recording includes a large turn (about %.0f°). Record only normal viewing of this display, not a turn toward another computer. Nothing was saved.";
+"calibration.lookAway.successTitle" = "Look-away calibration saved";
+"calibration.lookAway.success" = "Normal movement reached about %.0f°. The screen blurs after about %.0f°. Looking down does not blur. Only these statistics were saved.";
+"calibration.lookAway.retry" = "Try again";
+"calibration.lookAway.done" = "Done";
+"calibration.lookAway.cameraFailed" = "The camera could not start. Grant camera access and try again. No frames were saved.";

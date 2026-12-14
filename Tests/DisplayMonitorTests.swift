@@ -67,6 +67,11 @@ final class DisplayMonitorTests: XCTestCase {
         XCTAssertEqual(removeCount, 0)
     }
 
+    func testFaceRecognitionRunsOnlyWithAnExternalDisplay() {
+        XCTAssertFalse(DisplayMonitor.shouldRunCameraFaceRecognition(isLaptopOnly: true))
+        XCTAssertTrue(DisplayMonitor.shouldRunCameraFaceRecognition(isLaptopOnly: false))
+    }
+
     func testDeinitUnregistersCallback() {
         var removeCount = 0
         var registerCount = 0

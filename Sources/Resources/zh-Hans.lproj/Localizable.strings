@@ -1,4 +1,4 @@
-/* ScreenVeil - Chinese Simplified Localizable Strings */
+/* DeskShade - Chinese Simplified Localizable Strings */
 
 // MARK: - Menu Bar (MenuBar.swift)
 
@@ -7,7 +7,7 @@
 "menu.recalibrate" = "重新校准";
 "menu.analytics" = "统计";
 "menu.settings" = "设置";
-"menu.support" = "支持 ScreenVeil";
+"menu.support" = "支持 DeskShade";
 "menu.quit" = "退出";
 "menu.checkForUpdates" = "检查更新…";
 "menu.privacyLock" = "立即模糊屏幕";
@@ -23,9 +23,9 @@
 "menu.presentation30" = "持续 30 分钟";
 "menu.endPresentation" = "结束演示模式";
 
-// MARK: - App Menu (ScreenVeilMain.swift)
+// MARK: - App Menu (DeskShadeMain.swift)
 
-"appmenu.quit" = "退出 ScreenVeil";
+"appmenu.quit" = "退出 DeskShade";
 "appmenu.closeWindow" = "关闭窗口";
 "appmenu.file" = "文件";
 "appmenu.edit" = "编辑";
@@ -136,7 +136,7 @@
 "settings.title" = "设置";
 "settings.privacyProtection" = "隐私保护";
 "settings.privacyProtection.help" = "选择摄像头保护启用时使用的摄像头。";
-"settings.privacyProtection.detail" = "检测到可用的 AirPods 时会自动优先使用；关闭摄像头保护后会彻底停止摄像头采集。";
+"settings.privacyProtection.detail" = "只有连接外接显示器时才会进行人脸识别。转头或抬头会模糊屏幕，低头不会。画面里较小的远处人脸会被忽略。关闭摄像头保护后会彻底停止摄像头采集。检测到可用的 AirPods 时会自动优先使用。";
 "settings.tracking" = "追踪";
 "settings.tracking.help" = "手动使用单一来源。自动根据可用性在摄像头和AirPods之间切换，优先使用您选择的来源。";
 "settings.noCameras" = "无摄像头";
@@ -179,11 +179,11 @@
 "settings.detection" = "检测";
 "settings.detection.help" = "在响应速度和电池之间取得平衡。快速响应检测迅速，省电模式节省电量。";
 "settings.launchAtLogin" = "登录时启动";
-"settings.launchAtLogin.help" = "登录时自动启动 ScreenVeil";
+"settings.launchAtLogin.help" = "登录时自动启动 DeskShade";
 "settings.autoUpdates" = "自动更新";
 "settings.autoUpdates.help" = "在后台检查新版本并提示安装";
 "settings.showInDock" = "在程序坞中显示";
-"settings.showInDock.help" = "在程序坞和 Cmd+Tab 中显示 ScreenVeil";
+"settings.showInDock.help" = "在程序坞和 Cmd+Tab 中显示 DeskShade";
 "settings.blurWhenAway" = "离开时模糊";
 "settings.blurWhenAway.help.camera" = "离开时应用完全模糊";
 "settings.blurWhenAway.help.airpods" = "离开时应用完全模糊。仅在使用摄像头检测时可用。";
@@ -208,7 +208,7 @@
 "settings.blurAppSwitch.noApp" = "选择应用";
 "settings.blurAppSwitch.choose" = "选择";
 "settings.blurAppSwitch.chooseTitle" = "选择目标应用程序";
-"settings.blurAppSwitch.chooseMessage" = "屏幕持续模糊达到所选时间后，ScreenVeil 将切换到这个应用程序。";
+"settings.blurAppSwitch.chooseMessage" = "屏幕持续模糊达到所选时间后，DeskShade 将切换到这个应用程序。";
 "settings.viewOnGitHub" = "在 GitHub 上查看";
 "settings.joinDiscord" = "加入 Discord";
 
@@ -237,7 +237,7 @@
 
 // MARK: - Onboarding (OnboardingWindow.swift)
 
-"onboarding.title" = "欢迎使用 ScreenVeil";
+"onboarding.title" = "欢迎使用 DeskShade";
 "onboarding.subtitle" = "选择您希望如何追踪姿势";
 "onboarding.selectCamera" = "选择摄像头";
 "onboarding.pairedAirPods" = "已配对的 AirPods";
@@ -247,3 +247,72 @@
 // MARK: - Common
 
 "common.cancel" = "取消";
+
+"status.cameraNeedsExternalDisplay" = "状态：等待外接显示器";
+"menu.dismissDecoy" = "撤掉假图片";
+"settings.mouthGesture" = "大张嘴";
+"settings.mouthGesture.help" = "先校准故意大张嘴的幅度，再选择立刻执行的动作。画面只在本机处理，不会保存。";
+"settings.mouthGesture.detail" = "只有外接显示器会运行这项功能。第一步记录正常神态，包括看屏幕、抬头、低头，以及视线在屏幕范围内移动。第二步记录大张嘴。如果两组分不开，需要重新校准。本机只保存统计结果。";
+"settings.mouthGesture.action" = "动作";
+"settings.mouthGesture.action.switchApp" = "切换到一个应用";
+"settings.mouthGesture.action.decoyImage" = "展示一张假图片";
+"settings.mouthGesture.target" = "应用程序";
+"settings.mouthGesture.noApp" = "选择应用";
+"settings.mouthGesture.chooseAppTitle" = "选择应用程序";
+"settings.mouthGesture.chooseAppMessage" = "大张嘴后会立刻切换到这个应用，没有黑屏过渡。";
+"settings.mouthGesture.image" = "图片文件";
+"settings.mouthGesture.noImage" = "选择图片";
+"settings.mouthGesture.chooseImage" = "选择";
+"settings.mouthGesture.chooseImageTitle" = "选择假图片";
+"settings.mouthGesture.chooseImageMessage" = "选择一个图片文件。DeskShade 不会截屏。";
+"settings.mouthGesture.dismiss" = "撤掉图片";
+"settings.mouthGesture.dismiss.escape" = "按 Escape";
+"settings.mouthGesture.dismiss.escapeOrClick" = "按 Escape 或点击图片";
+"settings.mouthGesture.dismissHelp" = "按 Escape 一定会撤掉图片，菜单栏里的「撤掉假图片」也可以。图片不会盖住菜单栏。若选择包含点击，点击图片也会撤掉。默认是按 Escape 或点击图片。";
+"settings.mouthGesture.calibrate" = "校准大张嘴";
+"settings.mouthGesture.recalibrate" = "重新校准";
+"settings.mouthGesture.notCalibrated" = "尚未校准。校准成功之前，这个动作不会触发。";
+"settings.mouthGesture.calibrated" = "已校准。触发阈值 %.2f。";
+"settings.mouthGesture.externalDisplayRequired" = "请先连接外接显示器。只有内置屏幕时不会运行人脸识别。";
+"calibration.mouth.title" = "校准大张嘴";
+"calibration.mouth.privacyNote" = "本机只保存统计数字。摄像头画面不会保存、录制或上传。";
+"calibration.mouth.step1.title" = "第一步 — 正常神态";
+"calibration.mouth.step1.detail" = "坐在外接显示器前。大约 10 秒内保持平时的样子：看屏幕、抬头、低头，视线在屏幕上下左右范围内移动。可以正常呼吸、砸吧嘴。不要故意大张嘴。";
+"calibration.mouth.step1.start" = "开始记录";
+"calibration.mouth.step1.recording" = "正在记录正常神态…";
+"calibration.mouth.step2.title" = "第二步 — 大张嘴";
+"calibration.mouth.step2.detail" = "把嘴张大并保持住。这个幅度应明显大于平时呼吸或砸吧嘴。";
+"calibration.mouth.step2.start" = "记录大张嘴";
+"calibration.mouth.step2.recording" = "正在记录大张嘴…";
+"calibration.mouth.samples" = "样本：%d";
+"calibration.mouth.seconds" = "剩余 %d 秒";
+"calibration.mouth.notEnoughFace" = "近处人脸样本不够（%d / %d）。请坐近一些，正对外接屏幕后重试。没有保存画面。";
+"calibration.mouth.notEnoughOpen" = "大张嘴样本不够（%d / %d）。请保持这个姿势后重试这一步。没有保存画面。";
+"calibration.mouth.overlapTitle" = "两组数据分不开";
+"calibration.mouth.overlap" = "正常神态的较高一端是 %.2f，大张嘴的较低一端是 %.2f。两组分不开，所以没有保存阈值。请重新校准，并在第二步把嘴张得更明显。";
+"calibration.mouth.successTitle" = "校准已保存";
+"calibration.mouth.success" = "正常较高一端 %.2f，大张嘴较低一端 %.2f，触发阈值 %.2f。只保存了这些统计结果。";
+"calibration.mouth.retry" = "重新开始";
+"calibration.mouth.done" = "完成";
+"calibration.mouth.cameraFailed" = "摄像头无法启动。请允许摄像头访问后重试。没有保存画面。";
+
+"settings.lookAway.calibrate" = "校准转头模糊";
+"settings.lookAway.recalibrate" = "重新校准转头模糊";
+"settings.lookAway.notCalibrated" = "尚未校准。在你记录正常活动范围之前，模糊使用大约 35° 的固定限度。";
+"settings.lookAway.calibrated" = "已校准。偏离正常朝向大约 %.0f° 后才会模糊。";
+"settings.lookAway.detail" = "记录你在外接显示器前工作时的头部活动。这个范围内的动作不会模糊。低头永远不会模糊。本机只保存汇总数字。";
+"calibration.lookAway.title" = "校准转头模糊";
+"calibration.lookAway.privacyNote" = "本机只保存汇总数字。摄像头画面不会保存、录制或上传。";
+"calibration.lookAway.detail" = "坐在外接显示器前。大约 12 秒内，按平时工作的方式看屏幕：中间、左右，以及稍微抬头。可以低头；低头不会让屏幕模糊。不要把头转到另一台电脑。";
+"calibration.lookAway.start" = "开始记录";
+"calibration.lookAway.recording" = "正在记录正常的头部活动…";
+"calibration.lookAway.samples" = "样本：%d";
+"calibration.lookAway.seconds" = "剩余 %d 秒";
+"calibration.lookAway.notEnough" = "近处人脸样本不够（%d / %d）。请坐近一些，正对外接屏幕后重试。没有保存画面。";
+"calibration.lookAway.tooStill" = "头部几乎没动（大约 %.0f°）。记录时请在屏幕范围内看看四周，然后重试。没有保存结果。";
+"calibration.lookAway.tooWide" = "这次记录包含一次很大的转头（大约 %.0f°）。请只记录看这块屏幕的正常活动，不要转到另一台电脑。没有保存结果。";
+"calibration.lookAway.successTitle" = "转头校准已保存";
+"calibration.lookAway.success" = "正常活动大约到 %.0f°。大约超过 %.0f° 才会模糊。低头不会模糊。只保存了这些统计结果。";
+"calibration.lookAway.retry" = "再试一次";
+"calibration.lookAway.done" = "完成";
+"calibration.lookAway.cameraFailed" = "摄像头无法启动。请允许摄像头访问后重试。没有保存画面。";

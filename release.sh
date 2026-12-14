@@ -12,7 +12,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-APP_NAME="ScreenVeil"
+APP_NAME="DeskShade"
 BUILD_VERSION=$(sed -n 's/^VERSION="\([^"]*\)"/\1/p' build.sh)
 VERSION="${1:-$BUILD_VERSION}"
 
@@ -116,7 +116,7 @@ hdiutil verify "$DMG_PATH"
 cat > "$DIST_DIR/RELEASE-INFO.txt" << EOF
 $APP_NAME $VERSION
 
-Bundle ID: com.jzymessi.screenveil
+Bundle ID: com.calaborhoc.deskshade
 Architectures: $(lipo -archs "$APP_BUNDLE/Contents/MacOS/$APP_NAME")
 Minimum macOS: $(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP_BUNDLE/Contents/Info.plist")
 Signature: ad-hoc local review build
